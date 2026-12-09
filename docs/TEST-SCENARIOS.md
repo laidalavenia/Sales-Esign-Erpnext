@@ -246,8 +246,8 @@ Bagian ini **bukan** dikerjakan sekarang, tetapi resep yang dipakai berulang ole
 | TC-08 | Pembayaran berhasil → Payment Entry otomatis | CUST, ACC | High |
 | TC-09 | Link pembayaran setelah lunas / gateway diklik ulang (idempotent) | CUST | High |
 | TC-10 | Customer menolak perjanjian | CUST, SR | High |
-| TC-11 | Update Items setelah ditandatangani (belum bayar) → agreement baru | SR, CUST | High |
-| TC-12 | Update Items / Cancel SO setelah lunas → ditolak | SR | High |
+| TC-11 | Update Items setelah ditandatangani (belum bayar) → agreement baru | SM, CUST | High |
+| TC-12 | Update Items / Cancel SO setelah lunas → ditolak | SM | High |
 | TC-13 | Cancel Payment Entry → status kembali & Resend Payment Link | ACC, SR | Medium |
 | TC-14 | Cancel SO sebelum bayar → agreement & link dibatalkan | SR, CUST | High |
 | TC-15 | Resend / Copy Signing Link → link lama tidak berlaku | SR, CUST | Medium |
