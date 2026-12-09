@@ -5,3 +5,8 @@
 tags
 node_modules
 __pycache__
+# Internal working documents (kept locally, not published)
+docs/FSD.md
+docs/TECHNICAL-DESIGN.md
+docs/SETUP-GUIDE.md
+docs/TEST-SCENARIOS.md
