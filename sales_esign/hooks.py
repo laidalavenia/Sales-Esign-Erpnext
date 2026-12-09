@@ -44,6 +44,7 @@ app_license = "mit"
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Sales Order": "public/js/sales_order.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -180,6 +181,14 @@ doc_events = {
 # 		"sales_esign.tasks.monthly"
 # 	],
 # }
+
+scheduler_events = {
+	"hourly": [
+		"sales_esign.tasks.expire_agreements",
+		"sales_esign.tasks.expire_payment_links",
+		"sales_esign.tasks.timeout_pending_attempts",
+	],
+}
 
 # Testing
 # -------
