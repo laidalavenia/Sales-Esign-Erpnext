@@ -34,12 +34,37 @@
   {% endif %}
 
   <button type="button" class="btn btn-default mt-3 no-print" onclick="window.print()">Print / Save as PDF</button>
+
+  {% if can_sign %}
+  <div class="modal fade" id="reject-dialog" tabindex="-1" role="dialog" aria-labelledby="reject-dialog-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="reject-dialog-title">Reject Agreement</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small mb-3">Let us know why you are rejecting this agreement. Your sales representative will follow up with you.</p>
+          <div class="form-group mb-0">
+            <label for="reject-reason">Reason for rejection</label>
+            <textarea id="reject-reason" class="form-control" rows="4" maxlength="1000" placeholder="e.g. The price does not match the quotation"></textarea>
+            <div id="reject-error" class="invalid-feedback">Please enter at least 5 characters.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
+          <button type="button" id="btn-confirm-reject" class="btn btn-danger btn-sm">Reject Agreement</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
 {% endif %}
 </div>
 
 <style>
   @media print {
-    .navbar, footer, .web-footer, #sign-form, .no-print { display: none !important; }
+    .navbar, footer, .web-footer, #sign-form, .no-print, .modal { display: none !important; }
     .agreement-doc { border: none !important; padding: 0 !important; }
   }
 </style>
@@ -82,13 +107,28 @@ frappe.ready(() => {
     });
   });
 
+  const $dialog = $("#reject-dialog");
+  const $reason = $("#reject-reason");
+
   $("#btn-reject").on("click", () => {
-    const reason = window.prompt("Reason for rejection:");
-    if (!reason) return;
+    $reason.val("").removeClass("is-invalid");
+    $dialog.modal("show");
+  });
+  $dialog.on("shown.bs.modal", () => $reason.trigger("focus"));
+  $reason.on("input", () => $reason.removeClass("is-invalid"));
+
+  $("#btn-confirm-reject").on("click", function () {
+    const reason = $reason.val().trim();
+    if (reason.length < 5) {
+      $reason.addClass("is-invalid");
+      return;
+    }
+    $(this).prop("disabled", true);
     frappe.call({
       method: "sales_esign.api.public.reject_agreement",
       args: { token, reason },
       callback: () => window.location.reload(),
+      always: () => $(this).prop("disabled", false),
     });
   });
 });

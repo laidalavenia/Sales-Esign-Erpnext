@@ -395,11 +395,13 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 |---|---|---|---|---|---|---|
 | 1 | SR, SM | Buat **SO standar** baru → Submit for Approval (SR) → Approve (SM) | — | `SAL-ORD-2026-00002`, agreement `AGR-2026-00002` Pending | | |
 | 2 | SR | E-Sign → **Copy Signing Link** | — | Link tersalin | | |
-| 3 | CUST | Buka link (Incognito) → klik **Reject** *(Tolak)* → isi alasan → OK | Alasan `Harga belum sesuai penawaran` | Halaman reload: dokumen menampilkan stempel **REJECTED** dan **"Rejected … : Harga belum sesuai penawaran"** *(artinya: Ditolak … : Harga belum sesuai penawaran)*; form tanda tangan hilang | | |
-| 4 | CUST | Ulangi Tolak dengan alasan pendek (gunakan SO lain bila perlu) | Alasan `abc` | Pesan **"A rejection reason is required (at least 5 characters)."** *(artinya: Alasan penolakan wajib diisi (minimal 5 karakter).)* | | |
-| 5 | SR | Buka `AGR-2026-00002` | — | Status `Rejected`; section Rejection tampil: Rejection Reason, Rejected At | | |
-| 6 | SR | Buka SO | — | Agreement Status `Rejected`; headline merah | | |
-| 7 | SR | Lonceng notifikasi & Email Queue | — | Notifikasi **"Agreement AGR-2026-00002 rejected by customer"** *(artinya: Perjanjian AGR-2026-00002 ditolak customer)* berisi alasan | | |
+| 3 | CUST | Buka link (Incognito) → klik **Reject** *(Tolak)* | — | Muncul dialog **"Reject Agreement"** *(artinya: Tolak Perjanjian)* berisi kolom **"Reason for rejection"** *(Alasan penolakan)* serta tombol **Cancel** *(Batal)* dan **Reject Agreement** (merah). Bukan popup bawaan browser | | |
+| 4 | CUST | Isi alasan pendek → **Reject Agreement** | Alasan `abc` | Kolom alasan bertanda merah dengan pesan **"Please enter at least 5 characters."** *(artinya: Isi minimal 5 karakter.)*; dialog tetap terbuka; status tidak berubah | | |
+| 5 | CUST | Klik **Cancel** | — | Dialog tertutup; halaman & status agreement tidak berubah | | |
+| 6 | CUST | Klik **Reject** lagi → isi alasan → **Reject Agreement** | Alasan `Harga belum sesuai penawaran` | Halaman reload: dokumen menampilkan stempel **REJECTED** dan **"Rejected … : Harga belum sesuai penawaran"** *(artinya: Ditolak … : Harga belum sesuai penawaran)*; form tanda tangan hilang | | |
+| 7 | SR | Buka `AGR-2026-00002` | — | Status `Rejected`; section Rejection tampil: Rejection Reason, Rejected At | | |
+| 8 | SR | Buka SO | — | Agreement Status `Rejected`; headline merah | | |
+| 9 | SR | Lonceng notifikasi & Email Queue | — | Notifikasi **"Agreement AGR-2026-00002 rejected by customer"** *(artinya: Perjanjian AGR-2026-00002 ditolak customer)* berisi alasan | | |
 
 ---
 
