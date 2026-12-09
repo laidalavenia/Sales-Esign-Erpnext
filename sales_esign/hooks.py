@@ -149,6 +149,7 @@ after_install = "sales_esign.install.after_install"
 
 doc_events = {
 	"Sales Order": {
+		"validate": "sales_esign.overrides.sales_order.validate",
 		"before_submit": "sales_esign.overrides.sales_order.before_submit",
 		"on_submit": "sales_esign.overrides.sales_order.on_submit",
 		"before_update_after_submit": "sales_esign.overrides.sales_order.before_update_after_submit",
@@ -279,4 +280,6 @@ scheduler_events = {
 fixtures = [
 	{"dt": "Custom Field", "filters": [["module", "=", "Sales Esign"]]},
 	{"dt": "Property Setter", "filters": [["module", "=", "Sales Esign"]]},
+	# Workflow State / Workflow Action Master records are created in install.py (after_install)
+	{"dt": "Workflow", "filters": [["name", "=", "Sales Order Approval"]]},
 ]

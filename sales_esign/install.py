@@ -2,6 +2,17 @@ import frappe
 
 MODE_OF_PAYMENT = "Online Payment"
 
+# Masters used by the "Sales Order Approval" workflow fixture. Created here because
+# after_install runs before fixtures are imported (fixtures load alphabetically).
+WORKFLOW_STATES = {
+	"Draft": "",
+	"Pending Approval": "Warning",
+	"Approved": "Success",
+	"Rejected": "Danger",
+	"Cancelled": "Inverse",
+}
+WORKFLOW_ACTIONS = ("Submit for Approval", "Approve", "Reject", "Revise", "Cancel")
+
 DEFAULT_TERMS = """<ol>
 <li>Pelanggan menyetujui pembelian barang sesuai rincian pesanan di atas.</li>
 <li>Harga sudah termasuk pajak sesuai rincian.</li>
@@ -12,8 +23,22 @@ DEFAULT_TERMS = """<ol>
 
 
 def after_install():
+	create_workflow_masters()
 	create_mode_of_payment()
 	setup_settings()
+
+
+def create_workflow_masters():
+	for state, style in WORKFLOW_STATES.items():
+		if not frappe.db.exists("Workflow State", state):
+			frappe.get_doc({"doctype": "Workflow State", "workflow_state_name": state, "style": style}).insert(
+				ignore_permissions=True
+			)
+	for action in WORKFLOW_ACTIONS:
+		if not frappe.db.exists("Workflow Action Master", action):
+			frappe.get_doc({"doctype": "Workflow Action Master", "workflow_action_name": action}).insert(
+				ignore_permissions=True
+			)
 
 
 def create_mode_of_payment():
