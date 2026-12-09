@@ -1,0 +1,46 @@
+{% extends "templates/web.html" %}
+
+{% block title %}Simulated Payment Gateway{% endblock %}
+
+{% block page_content %}
+<div class="my-4" style="max-width: 480px; margin: 0 auto">
+  <div class="alert alert-secondary text-center"><strong>SIMULATED PAYMENT GATEWAY</strong><br>
+    <small>Halaman ini meniru halaman bayar payment gateway untuk keperluan demo.</small></div>
+
+  {% if not attempt %}
+    <div class="alert alert-warning">Transaksi tidak ditemukan.</div>
+  {% else %}
+    <table class="table">
+      <tr><td class="text-muted">Reference</td><td><code>{{ attempt.gateway_reference }}</code></td></tr>
+      <tr><td class="text-muted">Jumlah</td><td><strong>{{ frappe.utils.fmt_money(attempt.amount, currency=currency) }}</strong></td></tr>
+      <tr><td class="text-muted">Status</td><td>{{ attempt.status }}</td></tr>
+    </table>
+
+    {% if attempt.status == "Pending" %}
+    <button class="btn btn-success btn-block btn-simulate" data-result="success">Simulasikan Pembayaran Berhasil</button>
+    <button class="btn btn-danger btn-block btn-simulate" data-result="failed">Simulasikan Pembayaran Gagal</button>
+    {% endif %}
+  {% endif %}
+
+  <a class="btn btn-default btn-block mt-3" href="{{ return_url }}">Kembali ke Halaman Pembayaran</a>
+</div>
+{% endblock %}
+
+{% block script %}
+{{ super() }}
+<script>
+frappe.ready(() => {
+  const reference = {{ (attempt.gateway_reference if attempt else "") | tojson }};
+  const returnUrl = {{ return_url | tojson }};
+  $(".btn-simulate").on("click", function () {
+    $(".btn-simulate").prop("disabled", true);
+    frappe.call({
+      method: "sales_esign.api.gateway.simulate_result",
+      args: { gateway_reference: reference, result: $(this).data("result") },
+      callback: () => { window.location.href = returnUrl; },
+      always: () => $(".btn-simulate").prop("disabled", false),
+    });
+  });
+});
+</script>
+{% endblock %}

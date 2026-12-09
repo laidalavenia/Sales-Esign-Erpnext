@@ -1,0 +1,17 @@
+<p>Yth. Pelanggan,</p>
+
+<p>Terima kasih, perjanjian pesanan <strong>{{ link.sales_order }}</strong> sudah ditandatangani.
+Salinan perjanjian terlampir (jika tersedia). Silakan selesaikan pembayaran berikut:</p>
+
+<table cellpadding="4">
+  <tr><td>No. Pesanan</td><td><strong>{{ link.sales_order }}</strong></td></tr>
+  <tr><td>Jumlah</td><td><strong>{{ frappe.utils.fmt_money(link.amount, currency=link.currency) }}</strong></td></tr>
+  <tr><td>Berlaku s/d</td><td>{{ frappe.utils.format_datetime(link.expires_at) }}</td></tr>
+</table>
+
+<p style="margin: 20px 0">
+  <a href="{{ url }}" style="background: #2490ef; color: #fff; padding: 10px 18px; border-radius: 6px; text-decoration: none">Bayar Sekarang</a>
+</p>
+
+<p style="color: #666; font-size: 12px">Jika tombol tidak berfungsi, salin link berikut ke browser:<br>{{ url }}</p>
+<p style="color: #666; font-size: 12px">Link ini bersifat pribadi. Jangan bagikan ke orang lain.</p>
