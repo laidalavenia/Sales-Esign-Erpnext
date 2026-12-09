@@ -79,7 +79,7 @@ def create_agreement(sales_order, replaces=None):
 def get_agreement_by_token(token, for_update=False):
 	name = frappe.db.get_value("Sales Agreement", {"token_hash": hash_token(token)}, "name") if token else None
 	if not name:
-		frappe.throw(_("Invalid link."), InvalidTokenError)
+		frappe.throw(_("This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative."), InvalidTokenError)
 	return frappe.get_doc("Sales Agreement", name, for_update=for_update)
 
 
@@ -89,7 +89,7 @@ def load_for_page(token):
 	try:
 		agreement = get_agreement_by_token(token)
 	except InvalidTokenError:
-		out.error = _("Invalid link.")
+		out.error = _("This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative.")
 		return out
 
 	if agreement.status in ("Pending", "Viewed") and agreement.is_link_expired():

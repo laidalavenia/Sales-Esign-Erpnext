@@ -59,7 +59,7 @@ def create_payment_link(agreement):
 def get_link_by_token(token, for_update=False):
 	name = frappe.db.get_value("Payment Link", {"token_hash": hash_token(token)}, "name") if token else None
 	if not name:
-		frappe.throw(_("Invalid link."), InvalidTokenError)
+		frappe.throw(_("This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative."), InvalidTokenError)
 	return frappe.get_doc("Payment Link", name, for_update=for_update)
 
 
@@ -76,7 +76,7 @@ def load_for_page(token):
 	try:
 		link = get_link_by_token(token)
 	except InvalidTokenError:
-		out.error = _("Invalid link.")
+		out.error = _("This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative.")
 		return out
 
 	if link.status == "Unpaid" and link.is_link_expired() and not get_pending_attempt(link.name):
