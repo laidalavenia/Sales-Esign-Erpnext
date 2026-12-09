@@ -147,16 +147,24 @@ Yang di-push **hanya** folder `apps/sales_esign`.
 5. Tab **Permission Rules** → isi sesuai [§6](#6-role--permission-role-permission-manager)
 6. **Save** → file JSON otomatis terbentuk di `apps/sales_esign/sales_esign/sales_esign/doctype/<nama_doctype>/`
 
-Singkatan kolom tabel field:
+Nama kolom pada tabel field sama dengan nama checkbox / properti di Form Builder (klik field → panel kanan). ✅ = dicentang.
 
-| Kolom | Arti (nama properti di Frappe) |
-|---|---|
-| Req | Mandatory (`reqd`) |
-| RO | Read Only (`read_only`) |
-| LV | In List View (`in_list_view`) |
-| SF | In Standard Filter (`in_standard_filter`) |
-| Uniq | Unique (`unique`) |
-| Hid | Hidden (`hidden`) |
+> **Fetch From & Fetch on Save if Empty**: tanpa *Fetch on Save if Empty*, Frappe mengambil ulang nilai dari dokumen yang di-link **setiap kali dokumen disimpan** (DocType non-submittable). Sales Agreement disimpan berkali-kali (Viewed, Signed, Cancelled), jadi field hasil fetch wajib dicentang *Fetch on Save if Empty* agar data saat perjanjian dibuat tetap.
+
+> **Kolom Keterangan** hanya menyebut properti yang perlu diisi selain kolom tabel; properti lain dibiarkan kosong.
+>
+> Di panel kanan field (Form Builder) ada 4 jenis *Depends On*. Yang dipakai di app ini hanya **Display Depends On (JS)**:
+>
+> | Properti | Fieldname | Fungsi | Dipakai? |
+> |---|---|---|---|
+> | **Display Depends On (JS)** | `depends_on` | Field/section **tampil** hanya jika kondisi benar | ✅ `signature_section`, `rejection_section` |
+> | Mandatory Depends On (JS) | `mandatory_depends_on` | Field **wajib diisi** hanya jika kondisi benar | ❌ |
+> | Read Only Depends On (JS) | `read_only_depends_on` | Field **read only** hanya jika kondisi benar | ❌ (semua field sudah Read Only permanen) |
+> | Collapsible Depends On (JS) | `collapsible_depends_on` | Section yang Collapsible **terbuka otomatis** jika kondisi benar (muncul setelah *Collapsible* dicentang) | ❌ |
+>
+> **Collapsible** (khusus Section Break) = section bisa dilipat dan tertutup secara default.
+
+> **In List Filter** = field muncul sebagai filter di bar atas List View (fieldname properti: `in_standard_filter`). Jangan tertukar dengan **In Filter** (properti lama, tidak dipakai Desk v15) atau **In Global Search** (pencarian global Ctrl+K, tidak dipakai di app ini).
 
 ---
 
@@ -172,7 +180,7 @@ Singkatan kolom tabel field:
 
 **Field**
 
-| # | Label | Fieldname | Type | Options | Default | Req | Keterangan |
+| # | Label | Fieldname | Type | Options | Default | Mandatory | Keterangan |
 |---|---|---|---|---|---|:-:|---|
 | 1 | Agreement | `agreement_section` | Section Break | | | | |
 | 2 | Default Terms and Conditions | `default_terms` | Text Editor | | | ✅ | Dipakai jika Sales Order tidak punya S&K |
@@ -198,23 +206,24 @@ Singkatan kolom tabel field:
 | Properti | Nilai |
 |---|---|
 | Module | Sales Esign |
-| Naming Rule | Expression → `AGR-.YYYY.-.#####` |
+| Naming Rule | Expression (old style) → Auto Name `AGR-.YYYY.-.#####` |
 | Title Field | `customer_name` |
 | Show Title in Link Fields | ✅ |
 | Search Fields | `sales_order,customer,status` |
 | Sort Field / Order | `creation` / DESC |
 | Track Changes | ✅ |
 | User Cannot Create (`in_create`) | ✅ (hanya dibuat sistem) |
-| Default Print Format | `Sales Agreement` (lihat §8) |
+| Allow Rename | ❌ |
+| Default Print Format | **Tidak diisi di DocType** (Frappe menolak untuk DocType standar). Diatur lewat Customize Form → lihat §8.2 |
 
 **Field**
 
-| # | Label | Fieldname | Type | Options | Default | Req | RO | LV | SF | Uniq | Hid | Keterangan |
+| # | Label | Fieldname | Type | Options | Default | Mandatory | Read Only | In List View | In List Filter | Unique | Hidden | Keterangan |
 |---|---|---|---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|---|
 | 1 | Sales Order | `sales_order` | Link | Sales Order | | ✅ | ✅ | ✅ | ✅ | | | |
 | 2 | Customer | `customer` | Link | Customer | | ✅ | ✅ | | ✅ | | | |
-| 3 | Customer Name | `customer_name` | Data | | | | ✅ | ✅ | | | | fetch_from: `customer.customer_name` |
-| 4 | Customer Email | `customer_email` | Data | Email | | ✅ | ✅ | | | | | |
+| 3 | Customer Name | `customer_name` | Data | | | | ✅ | ✅ | | | | Fetch From: `customer.customer_name`, **Fetch on Save if Empty ✅** (nama customer saat perjanjian dibuat tidak ikut berubah jika master Customer diubah) |
+| 4 | Customer Email | `customer_email` | Data | Email | | ✅ | ✅ | | | | | Options `Email` = validasi format email. Diisi kode dari `Sales Order.contact_email`, fallback `Customer.email_id` |
 | 5 | | `column_break_main` | Column Break | | | | | | | | | |
 | 6 | Status | `status` | Select | `Pending`<br/>`Viewed`<br/>`Signed`<br/>`Rejected`<br/>`Expired`<br/>`Cancelled` | Pending | ✅ | ✅ | ✅ | ✅ | | | |
 | 7 | Sales Person | `sales_person` | Link | User | | | ✅ | | ✅ | | | Owner Sales Order; penerima Notification |
@@ -225,22 +234,22 @@ Singkatan kolom tabel field:
 | 12 | Grand Total | `grand_total` | Currency | `currency` | | ✅ | ✅ | ✅ | | | | |
 | 13 | Document Hash | `document_hash` | Data | | | | ✅ | | | | | SHA-256 isi pesanan (dihitung saat dibuat, diverifikasi saat tanda tangan & bayar) |
 | 14 | Terms and Conditions | `terms` | Text Editor | | | ✅ | ✅ | | | | | |
-| 15 | Signature | `signature_section` | Section Break | | | | | | | | | depends_on: `eval:doc.status=="Signed"` |
+| 15 | Signature | `signature_section` | Section Break | | | | | | | | | **Display Depends On (JS)**: `eval:doc.status=="Signed"` → section (beserta isinya) hanya tampil jika Signed |
 | 16 | Signer Name | `signer_name` | Data | | | | ✅ | | | | | |
 | 17 | Signed At | `signed_at` | Datetime | | | | ✅ | | | | | |
 | 18 | Signer IP | `signer_ip` | Data | | | | ✅ | | | | | |
 | 19 | | `column_break_signature` | Column Break | | | | | | | | | |
 | 20 | Signature | `signature` | Signature | | | | ✅ | | | | | Gambar tanda tangan (jSignature) |
-| 20a | Signed PDF | `signed_pdf` | Attach | | | | ✅ | | | | | PDF beku saat Signed (lihat §8) |
-| 21 | Signer Device | `signer_user_agent` | Small Text | | | | ✅ | | | | | |
-| 22 | Rejection / Cancellation | `rejection_section` | Section Break | | | | | | | | | depends_on: `eval:in_list(["Rejected","Cancelled"], doc.status)` |
-| 23 | Rejection Reason | `rejection_reason` | Small Text | | | | ✅ | | | | | |
-| 24 | Rejected At | `rejected_at` | Datetime | | | | ✅ | | | | | |
-| 25 | Cancel Reason | `cancel_reason` | Small Text | | | | ✅ | | | | | |
-| 26 | Tracking | `tracking_section` | Section Break | | | | | | | | | collapsible |
-| 27 | Sent At | `sent_at` | Datetime | | | | ✅ | | | | | |
-| 28 | Viewed At | `viewed_at` | Datetime | | | | ✅ | | | | | |
-| 29 | Token Hash | `token_hash` | Data | | | ✅ | ✅ | | | ✅ | ✅ | SHA-256 dari token link |
+| 21 | Signed PDF | `signed_pdf` | Attach | | | | ✅ | | | | | PDF beku saat Signed (lihat §8) |
+| 22 | Signer Device | `signer_user_agent` | Small Text | | | | ✅ | | | | | |
+| 23 | Rejection / Cancellation | `rejection_section` | Section Break | | | | | | | | | **Display Depends On (JS)**: `eval:in_list(["Rejected","Cancelled"], doc.status)` → hanya tampil jika Rejected / Cancelled |
+| 24 | Rejection Reason | `rejection_reason` | Small Text | | | | ✅ | | | | | |
+| 25 | Rejected At | `rejected_at` | Datetime | | | | ✅ | | | | | |
+| 26 | Cancel Reason | `cancel_reason` | Small Text | | | | ✅ | | | | | |
+| 27 | Tracking | `tracking_section` | Section Break | | | | | | | | | **Collapsible** ✅ (Collapsible Depends On (JS) kosong → selalu tertutup, bisa dibuka manual) |
+| 28 | Sent At | `sent_at` | Datetime | | | | ✅ | | | | | |
+| 29 | Viewed At | `viewed_at` | Datetime | | | | ✅ | | | | | |
+| 30 | Token Hash | `token_hash` | Data | | | | ✅ | | | ✅ | ✅ | SHA-256 dari token link. **Jangan centang Mandatory** (Frappe menolak Hidden + Mandatory); selalu diisi oleh kode |
 
 ---
 
@@ -251,22 +260,23 @@ Singkatan kolom tabel field:
 | Properti | Nilai |
 |---|---|
 | Module | Sales Esign |
-| Naming Rule | Expression → `PL-.YYYY.-.#####` |
+| Naming Rule | Expression (old style) → Auto Name `PL-.YYYY.-.#####` |
 | Title Field | `customer` |
 | Search Fields | `sales_order,customer,status` |
 | Sort Field / Order | `creation` / DESC |
 | Track Changes | ✅ |
 | User Cannot Create | ✅ |
+| Allow Rename | ❌ |
 
 **Field**
 
-| # | Label | Fieldname | Type | Options | Default | Req | RO | LV | SF | Uniq | Hid | Keterangan |
+| # | Label | Fieldname | Type | Options | Default | Mandatory | Read Only | In List View | In List Filter | Unique | Hidden | Keterangan |
 |---|---|---|---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|---|
 | 1 | Sales Order | `sales_order` | Link | Sales Order | | ✅ | ✅ | ✅ | ✅ | | | |
 | 2 | Sales Agreement | `sales_agreement` | Link | Sales Agreement | | ✅ | ✅ | | | | | |
 | 3 | Customer | `customer` | Link | Customer | | ✅ | ✅ | | ✅ | | | |
-| 4 | Customer Email | `customer_email` | Data | Email | | ✅ | ✅ | | | | | Penerima Notification bukti bayar |
-| 5 | Sales Person | `sales_person` | Link | User | | | ✅ | | | | | fetch_from: `sales_agreement.sales_person` |
+| 4 | Customer Email | `customer_email` | Data | Email | | ✅ | ✅ | | | | | Options `Email` = validasi format email. Disalin kode dari Sales Agreement; penerima Notification bukti bayar |
+| 5 | Sales Person | `sales_person` | Link | User | | | ✅ | | | | | Fetch From: `sales_agreement.sales_person`, **Fetch on Save if Empty ✅** |
 | 6 | | `column_break_main` | Column Break | | | | | | | | | |
 | 7 | Status | `status` | Select | `Unpaid`<br/>`Paid`<br/>`Expired`<br/>`Cancelled` | Unpaid | ✅ | ✅ | ✅ | ✅ | | | |
 | 8 | Currency | `currency` | Link | Currency | | ✅ | ✅ | | | | | |
@@ -280,7 +290,7 @@ Singkatan kolom tabel field:
 | 16 | | `column_break_result` | Column Break | | | | | | | | | |
 | 17 | Payment Entry | `payment_entry` | Link | Payment Entry | | | ✅ | | | | | |
 | 18 | Cancel Reason | `cancel_reason` | Small Text | | | | ✅ | | | | | |
-| 19 | Token Hash | `token_hash` | Data | | | ✅ | ✅ | | | ✅ | ✅ | |
+| 19 | Token Hash | `token_hash` | Data | | | | ✅ | | | ✅ | ✅ | **Jangan centang Mandatory** (Frappe menolak Hidden + Mandatory); selalu diisi oleh kode |
 
 ---
 
@@ -291,14 +301,15 @@ Singkatan kolom tabel field:
 | Properti | Nilai |
 |---|---|
 | Module | Sales Esign |
-| Naming Rule | Expression → `PA-.YYYY.-.######` |
+| Naming Rule | Expression (old style) → Auto Name `PA-.YYYY.-.######` |
 | Title Field | `gateway_reference` |
 | Sort Field / Order | `creation` / DESC |
 | User Cannot Create | ✅ |
+| Allow Rename | ❌ |
 
 **Field**
 
-| # | Label | Fieldname | Type | Options | Default | Req | RO | LV | SF | Uniq | Keterangan |
+| # | Label | Fieldname | Type | Options | Default | Mandatory | Read Only | In List View | In List Filter | Unique | Keterangan |
 |---|---|---|---|---|---|:-:|:-:|:-:|:-:|:-:|---|
 | 1 | Payment Link | `payment_link` | Link | Payment Link | | ✅ | ✅ | ✅ | ✅ | | |
 | 2 | Sales Order | `sales_order` | Link | Sales Order | | ✅ | ✅ | | ✅ | | |
@@ -309,7 +320,7 @@ Singkatan kolom tabel field:
 | 7 | Amount | `amount` | Currency | | | ✅ | ✅ | ✅ | | | |
 | 8 | Paid Amount | `paid_amount` | Currency | | | | ✅ | | | | Dari webhook |
 | 9 | Failure Reason | `failure_reason` | Small Text | | | | ✅ | | | | |
-| 10 | Webhook | `webhook_section` | Section Break | | | | | | | | collapsible |
+| 10 | Webhook | `webhook_section` | Section Break | | | | | | | | **Collapsible** ✅ (Collapsible Depends On (JS) kosong) |
 | 11 | Webhook Received At | `webhook_received_at` | Datetime | | | | ✅ | | | | |
 | 12 | Client IP | `client_ip` | Data | | | | ✅ | | | | |
 | 13 | Webhook Payload | `webhook_payload` | Code | JSON | | | ✅ | | | | |
@@ -327,10 +338,11 @@ Singkatan kolom tabel field:
 | Title Field | `event` |
 | Sort Field / Order | `creation` / DESC |
 | User Cannot Create | ✅ |
+| Allow Rename | ❌ |
 
 **Field**
 
-| # | Label | Fieldname | Type | Options | Req | RO | LV | SF | Keterangan |
+| # | Label | Fieldname | Type | Options | Mandatory | Read Only | In List View | In List Filter | Keterangan |
 |---|---|---|---|---|:-:|:-:|:-:|:-:|---|
 | 1 | Sales Order | `sales_order` | Link | Sales Order | ✅ | ✅ | ✅ | ✅ | |
 | 2 | Event | `event` | Select | lihat di bawah | ✅ | ✅ | ✅ | ✅ | |
@@ -374,15 +386,17 @@ Order Changed
 
 ## 5. DocType Existing yang Di-adjust
 
+> **Penting:** DocType milik ERPNext/Frappe (Sales Order, Payment Entry, dll.) **selalu** diubah lewat **Customize Form** (`/app/customize-form`) atau form **Custom Field** (`/app/custom-field/new`), **bukan** `/app/doctype/Sales Order`. Dengan developer mode aktif, Save di form DocType akan menulis ke file JSON di repo ERPNext: tidak ikut repo `sales_esign` dan hilang saat ERPNext di-update. Form DocType hanya untuk DocType module **Sales Esign**.
+
 ### 5.1 Sales Order
 
 #### 5.1.1 Custom Field
 
-Dibuat lewat **Customize Form** (`/app/customize-form?doc_type=Sales Order`), disisipkan **setelah field `terms`**.
+Dibuat lewat **Customize Form** (`/app/customize-form?doc_type=Sales Order`), disisipkan **setelah field `terms`**. Di Customize Form checkbox filter bernama **In Standard Filter** (sama dengan *In List Filter* di Form Builder DocType).
 
-| # | Label | Fieldname | Type | Options | Default | Insert After | RO | Allow on Submit | LV | SF | No Copy | Lainnya |
+| # | Label | Fieldname | Type | Options | Default | Insert After | Read Only | Allow on Submit | In List View | In Standard Filter | No Copy | Lainnya |
 |---|---|---|---|---|---|---|:-:|:-:|:-:|:-:|:-:|---|
-| 1 | E-Signature & Payment | `esign_section` | Section Break | | | `terms` | | | | | | Collapsible |
+| 1 | E-Signature & Payment | `esign_section` | Section Break | | | `terms` | | | | | | **Collapsible** ✅ (Collapsible Depends On (JS) kosong) |
 | 2 | Agreement Status | `agreement_status` | Select | `Not Sent`<br/>`Pending`<br/>`Viewed`<br/>`Signed`<br/>`Rejected`<br/>`Expired`<br/>`Cancelled` | Not Sent | `esign_section` | ✅ | ✅ | ✅ | ✅ | ✅ | |
 | 3 | Sales Agreement | `sales_agreement` | Link | Sales Agreement | | `agreement_status` | ✅ | ✅ | | | ✅ | |
 | 4 | | `esign_column_break` | Column Break | | | `sales_agreement` | | | | | | |
@@ -484,11 +498,11 @@ Dibuat di `/app/notification/new` dengan **Is Standard = ✅** dan **Module = Sa
 
 | # | Name / Subject | Document Type | Send Alert On | Value Changed | Condition | Receiver By Document Field | Channel |
 |---|---|---|---|---|---|---|---|
-| 1 | E-Sign: Agreement Rejected | Sales Agreement | Value Change | `status` | `doc.status == "Rejected"` | `sales_person` | Email + Send System Notification |
-| 2 | E-Sign: Agreement Expired | Sales Agreement | Value Change | `status` | `doc.status == "Expired"` | `sales_person` | Email + Send System Notification |
-| 3 | E-Sign: Order Paid | Payment Link | Value Change | `status` | `doc.status == "Paid"` | `sales_person` | Email + Send System Notification |
-| 4 | E-Sign: Payment Link Expired | Payment Link | Value Change | `status` | `doc.status in ("Expired", "Cancelled")` | `sales_person` | Email + Send System Notification |
-| 5 | E-Sign: Payment Receipt | Payment Link | Value Change | `status` | `doc.status == "Paid"` | `customer_email` | Email |
+| 1 | E-Sign Agreement Rejected | Sales Agreement | Value Change | `status` | `doc.status == "Rejected"` | `sales_person` | Email + Send System Notification |
+| 2 | E-Sign Agreement Expired | Sales Agreement | Value Change | `status` | `doc.status == "Expired"` | `sales_person` | Email + Send System Notification |
+| 3 | E-Sign Order Paid | Payment Link | Value Change | `status` | `doc.status == "Paid"` | `sales_person` | Email + Send System Notification |
+| 4 | E-Sign Payment Link Expired | Payment Link | Value Change | `status` | `doc.status in ("Expired", "Cancelled")` | `sales_person` | Email + Send System Notification |
+| 5 | E-Sign Payment Receipt | Payment Link | Value Change | `status` | `doc.status == "Paid"` | `customer_email` | Email |
 
 > **Penting:** Notification "Value Change" hanya terpicu jika dokumen disimpan dengan `doc.save()`. Karena itu perubahan status **Sales Agreement & Payment Link** di kode memakai `doc.save(ignore_permissions=True)` (bukan `db_set`).
 
@@ -504,14 +518,16 @@ Satu template Jinja dipakai untuk **3 kebutuhan**, sehingga dokumen yang dibaca 
 
 ```mermaid
 flowchart LR
-    T["templates/print/sales_agreement.html<br/>(satu-satunya sumber tampilan)"]
-    T --> PF["Print Format 'Sales Agreement'<br/>(Desk: Print / PDF / Email)"]
+    T["print_format_sales_agreement.html<br/>(satu-satunya sumber tampilan)"]
+    T --> PF["Print Format 'Print Format Sales Agreement'<br/>(Desk: Print / PDF / Email)"]
     T --> WEB["Halaman /sign<br/>(embed di atas kotak tanda tangan)"]
     T --> PDF["PDF saat Signed<br/>(attach ke Sales Agreement & Sales Order,<br/>lampiran email link pembayaran)"]
 ```
 
 **Kenapa halaman `/sign` & PDF tidak memakai `frappe.get_print()`?**
-`get_print()` melewati halaman `printview` yang mengecek permission **Print**. Customer di `/sign` adalah **Guest**, sehingga akan ditolak. Karena itu template di-render langsung dengan `frappe.render_template()` (tanpa membuka permission Guest ke DocType), sedangkan Print Format di Desk cukup meng-`include` template yang sama.
+`get_print()` melewati halaman `printview` yang mengecek permission **Print**. Customer di `/sign` adalah **Guest**, sehingga akan ditolak. Karena itu template di-render langsung dengan `frappe.render_template()` (tanpa membuka permission Guest ke DocType), sedangkan Print Format di Desk membaca file template yang sama secara otomatis.
+
+**Di mana template-nya?** Frappe otomatis membaca file `<nama_print_format>.html` di folder Print Format standar (`frappe/www/printview.py` → `get_print_format`), sehingga field **HTML** di UI dibiarkan **kosong**. File yang sama di-render oleh `/sign` dan PDF.
 
 **Kenapa PDF dibekukan saat Signed?**
 Template membaca item dari Sales Order secara *live*. Jika order berubah (agreement lama otomatis Cancelled), print agreement lama akan menampilkan item baru. PDF saat Signed menjadi **salinan permanen** isi yang benar-benar disetujui (didukung `document_hash`).
@@ -522,7 +538,7 @@ Dibuat di `/app/print-format/new`:
 
 | Properti | Nilai |
 |---|---|
-| Name | `Sales Agreement` |
+| Name | `Print Format Sales Agreement` |
 | DocType | `Sales Agreement` |
 | Module | `Sales Esign` |
 | Standard | `Yes` (developer mode → tersimpan sebagai file) |
@@ -530,15 +546,19 @@ Dibuat di `/app/print-format/new`:
 | Print Format Type | `Jinja` |
 | PDF Generator | `wkhtmltopdf` (terpasang: 0.12.6 with patched qt) |
 | Disabled | ❌ |
-| HTML | `{% include "sales_esign/templates/print/sales_agreement.html" %}` |
+| HTML | **Kosong**: Frappe membaca file `print_format/print_format_sales_agreement/print_format_sales_agreement.html` |
 
-Lalu di DocType **Sales Agreement** → tab Settings → **Default Print Format** = `Sales Agreement`.
+Lalu set sebagai default. Untuk DocType standar (bukan custom), Frappe **menolak** Default Print Format di form DocType (*"Standard DocType cannot have default print format, use Customize Form"*), jadi:
+
+1. `/app/customize-form?doc_type=Sales Agreement` → **Default Print Format** = `Print Format Sales Agreement` → **Update**. Frappe membuat **Property Setter** (`Sales Agreement-main-default_print_format`).
+2. `/app/property-setter` → buka Property Setter tersebut → **Module (for export)** = `Sales Esign` → Save.
+3. `bench --site site.com export-fixtures --app sales_esign` → tersimpan di `sales_esign/fixtures/property_setter.json` (filter fixtures `Property Setter` module `Sales Esign` di `hooks.py`).
 
 Hasil file:
 
 ```
-apps/sales_esign/sales_esign/sales_esign/print_format/sales_agreement/sales_agreement.json
-apps/sales_esign/sales_esign/templates/print/sales_agreement.html
+apps/sales_esign/sales_esign/sales_esign/print_format/print_format_sales_agreement/print_format_sales_agreement.json
+apps/sales_esign/sales_esign/sales_esign/print_format/print_format_sales_agreement/print_format_sales_agreement.html
 ```
 
 Isi `sales_agreement.json` (dibuat otomatis saat Save, contoh ringkas):
@@ -546,7 +566,7 @@ Isi `sales_agreement.json` (dibuat otomatis saat Save, contoh ringkas):
 ```json
 {
  "doctype": "Print Format",
- "name": "Sales Agreement",
+ "name": "Print Format Sales Agreement",
  "doc_type": "Sales Agreement",
  "module": "Sales Esign",
  "standard": "Yes",
@@ -554,20 +574,20 @@ Isi `sales_agreement.json` (dibuat otomatis saat Save, contoh ringkas):
  "print_format_type": "Jinja",
  "pdf_generator": "wkhtmltopdf",
  "disabled": 0,
- "html": "{% include \"sales_esign/templates/print/sales_agreement.html\" %}"
+ "html": ""
 }
 ```
 
 ### 8.3 Field tambahan di Sales Agreement
 
-| # | Label | Fieldname | Type | Req | RO | Keterangan |
+| # | Label | Fieldname | Type | Mandatory | Read Only | Keterangan |
 |---|---|---|---|:-:|:-:|---|
-| 20a | Signed PDF | `signed_pdf` | Attach | | ✅ | Diisi otomatis saat Signed; letakkan setelah `signature` |
+| 21 | Signed PDF | `signed_pdf` | Attach | | ✅ | Diisi otomatis saat Signed; letakkan setelah `signature` |
 
-### 8.4 Template — `sales_esign/templates/print/sales_agreement.html`
+### 8.4 Template — `sales_esign/sales_esign/print_format/print_format_sales_agreement/print_format_sales_agreement.html`
 
 ```html
-{#- Dipakai oleh: Print Format "Sales Agreement", halaman /sign, dan PDF saat Signed -#}
+{#- Loaded by Frappe for this Print Format and rendered directly for /sign and the signed PDF -#}
 {%- set so = frappe.get_doc("Sales Order", doc.sales_order) -%}
 {%- set money = frappe.utils.fmt_money -%}
 <style>
@@ -673,7 +693,7 @@ Isi `sales_agreement.json` (dibuat otomatis saat Save, contoh ringkas):
 import frappe
 from frappe.utils.pdf import get_pdf
 
-TEMPLATE = "sales_esign/templates/print/sales_agreement.html"
+TEMPLATE = "sales_esign/sales_esign/print_format/print_format_sales_agreement/print_format_sales_agreement.html"
 
 
 def render_agreement_html(agreement) -> str:
@@ -874,7 +894,7 @@ def send_payment_request(link, raw_token, agreement_pdf=None):
 
 | # | Dipakai di | Cara | File | Commit |
 |---|---|---|---|---|
-| 1 | Desk → Sales Agreement → **Print** / PDF / Email | Print Format default DocType | `print_format/sales_agreement/sales_agreement.json` | #6 |
+| 1 | Desk → Sales Agreement → **Print** / PDF / Email | Print Format default DocType | `print_format/print_format_sales_agreement/print_format_sales_agreement.json` | #6 |
 | 2 | Halaman customer `/sign` (sebelum & sesudah tanda tangan) | `render_agreement_html()` di `get_context` | `www/sign.py`, `www/sign.html` | #6 |
 | 3 | Tombol **Cetak / Simpan PDF** di `/sign` | `window.print()` browser | `www/sign.html` | #6 |
 | 4 | PDF beku saat Signed → attach ke **Sales Agreement** (`signed_pdf`) | `attach_signed_pdf()` | `utils/agreement_document.py`, `services/agreement.py` | #6 |
@@ -896,7 +916,7 @@ print(render_agreement_html(doc)[:500])
 open("/tmp/agr.pdf", "wb").write(build_agreement_pdf(doc))   # buka /tmp/agr.pdf
 ```
 
-Di Desk: buka Sales Agreement → **Print** → pilih *Sales Agreement* → **PDF**.
+Di Desk: buka Sales Agreement → **Print** → pilih *Print Format Sales Agreement* → **PDF**.
 
 ---
 
@@ -908,10 +928,10 @@ Dibuat di `/app/number-card/new`, **Is Standard = ✅**, **Module = Sales Esign*
 
 | Name | Document Type | Function | Filters |
 |---|---|---|---|
-| Menunggu Tanda Tangan | Sales Agreement | Count | `status` in (`Pending`, `Viewed`) |
-| Menunggu Pembayaran | Payment Link | Count | `status` = `Unpaid` |
-| Lunas Bulan Ini | Payment Link | Count | `status` = `Paid`, `paid_at` Timespan *this month* |
-| Ditolak / Kedaluwarsa | Sales Agreement | Count | `status` in (`Rejected`, `Expired`) |
+| Awaiting Signature | Sales Agreement | Count | `status` in (`Pending`, `Viewed`) |
+| Awaiting Payment | Payment Link | Count | `status` = `Unpaid` |
+| Paid This Month | Payment Link | Count | `status` = `Paid`, `paid_at` Timespan *this month* |
+| Rejected or Expired | Sales Agreement | Count | `status` in (`Rejected`, `Expired`) |
 
 ### 9.2 Workspace "Sales E-Sign"
 
@@ -921,9 +941,9 @@ Dibuat di `/app/number-card/new`, **Is Standard = ✅**, **Module = Sales Esign*
 |---|---|
 | Number Card | 4 kartu di atas |
 | Shortcut | Sales Order, Sales Agreement, Payment Link |
-| Card "Transaksi" | Sales Order, Sales Agreement, Payment Link, Payment Attempt |
+| Card "Transactions" | Sales Order, Sales Agreement, Payment Link, Payment Attempt |
 | Card "Monitoring" | Order Activity Log |
-| Card "Pengaturan" | Sales E-Sign Settings, Notification |
+| Card "Settings" | Sales E-Sign Settings, Notification |
 
 Save → tersimpan di `apps/sales_esign/sales_esign/sales_esign/workspace/sales_e_sign/`.
 
@@ -1034,8 +1054,8 @@ Semua logic ditulis sebagai **file di app** (bukan DocType *Server Script* / *Cl
 | 4 | `sales_esign/doctype/payment_link/payment_link.js` | Form script | Indikator status, tombol *View Attempts* | #3 |
 | 5 | `sales_esign/doctype/payment_link/payment_link_list.js` | List script | Warna indikator status | #3 |
 | 6 | `www/sign.html` | Jinja page + JS inline | Embed Print Format perjanjian, jSignature (`/assets/frappe/js/lib/jSignature.min.js`), submit ke API | #6 |
-| 6a | `templates/print/sales_agreement.html` | Template Jinja | Isi Print Format (dipakai Desk, `/sign`, PDF) | #6 |
-| 6b | `sales_esign/print_format/sales_agreement/sales_agreement.json` | Print Format | Print Format "Sales Agreement" (Standard) | #6 |
+| 6a | `sales_esign/print_format/print_format_sales_agreement/print_format_sales_agreement.html` | Template Jinja | Isi Print Format (dibaca otomatis oleh Desk; di-render `/sign` & PDF) | #6 |
+| 6b | `sales_esign/print_format/print_format_sales_agreement/print_format_sales_agreement.json` | Print Format | Print Format "Print Format Sales Agreement" (Standard) | #6 |
 | 7 | `www/pay/index.html` | Jinja page + JS inline | Tampilan tagihan, tombol bayar | #7 |
 | 8 | `www/pay/gateway.html` | Jinja page + JS inline | Tombol simulasi berhasil / gagal | #7 |
 | 9 | `templates/emails/signing_request.html` | Email template | Email link tanda tangan | #5 |
@@ -1084,7 +1104,7 @@ bench --site site.com migrate
 > Untuk **DocType**, Frappe v15 mendeteksi perubahan JSON lewat hash isi file, jadi `migrate` cukup.
 > Untuk JSON **selain DocType** (Notification, Workspace, Number Card) yang diedit manual, Frappe membandingkan field `modified` — naikkan nilai `modified` di file, atau paksa reload:
 > ```bash
-> bench --site site.com reload-doc sales_esign notification "E-Sign: Order Paid"
+> bench --site site.com reload-doc sales_esign notification "E-Sign Order Paid"
 > ```
 > Paksa reload satu DocType:
 > ```bash
@@ -1174,7 +1194,7 @@ Dijalankan di `apps/sales_esign`, dipush setiap selesai satu commit.
 | 3 | `feat: add Sales Agreement, Payment Link, Payment Attempt and Order Activity Log doctypes` | 4 folder doctype + form/list JS |
 | 4 | `feat: add e-sign and payment status fields to Sales Order` | `fixtures/custom_field.json`, `hooks.py` (fixtures) |
 | 5 | `feat: create sales agreement and send signing link on Sales Order submit` | `overrides/sales_order.py`, `services/agreement.py`, `services/notification.py`, `utils/*`, `exceptions.py`, `templates/emails/signing_request.html` |
-| 6 | `feat: add customer signing page and agreement print format` | `www/sign.*`, `api/public.py` (sign, reject), `templates/print/sales_agreement.html`, `print_format/sales_agreement/`, `utils/agreement_document.py` |
+| 6 | `feat: add customer signing page and agreement print format` | `www/sign.*`, `api/public.py` (sign, reject), `print_format/print_format_sales_agreement/`, `utils/agreement_document.py` |
 | 7 | `feat: add payment link and simulated payment gateway` | `services/payment.py`, `gateways/*`, `api/gateway.py`, `api/public.py` (initiate), `www/pay/*`, `templates/emails/payment_request.html` |
 | 8 | `feat: create Payment Entry on successful payment` | `services/payment.py` (create_payment_entry) |
 | 9 | `feat: handle Sales Order changes, cancellation and Payment Entry cancel` | `overrides/sales_order.py`, `overrides/payment_entry.py` |

@@ -296,7 +296,7 @@ stateDiagram-v2
 | Payment Entry | Integrasi (ERPNext) | Dibuat otomatis saat pembayaran berhasil; pembatalan Payment Entry mengembalikan status pembayaran |
 | Order Activity Log | New | Jejak seluruh aktivitas per pesanan |
 | Sales E-Sign Settings | New | Pengaturan S&K default, masa berlaku link, metode pembayaran, batas percobaan |
-| Print Format "Sales Agreement" | New | Dokumen perjanjian yang terisi otomatis; dipakai di Desk, halaman `/sign`, dan PDF |
+| Print Format "Print Format Sales Agreement" | New | Dokumen perjanjian yang terisi otomatis; dipakai di Desk, halaman `/sign`, dan PDF |
 | Halaman `/sign` | New (Web Page) | Halaman Customer untuk meninjau & menandatangani |
 | Halaman `/pay` | New (Web Page) | Halaman Customer untuk membayar |
 | Halaman `/pay/gateway` | New (Web Page) | Halaman simulasi payment gateway |
@@ -473,7 +473,7 @@ Menyimpan perjanjian pesanan yang harus disetujui Customer, beserta bukti tanda 
 | SPEC-2-A-8 | Add logic: prevent double sign | Jika tombol Tanda Tangani diklik dua kali, hanya proses pertama yang berhasil; proses kedua mendapat pesan "Perjanjian ini sudah ditandatangani" |
 | SPEC-2-B-1 | Add logic: reject agreement | Alasan wajib (min. 5 karakter). Status = Rejected, simpan rejection_reason & rejected_at, update Sales Order, kirim email ke Sales Rep |
 | SPEC-2-C-1 | Add scheduler: expire agreements | Setiap jam: perjanjian Pending/Viewed yang lewat expires_at → Expired, update Sales Order, notifikasi Sales Rep |
-| SPEC-2-C-2 | Create print format: Sales Agreement | Print Format **"Sales Agreement"** (Jinja, Standard, default untuk DocType Sales Agreement) berisi nomor perjanjian & pesanan, data Customer, tabel item, pajak, grand total, S&K, serta blok tanda tangan (gambar, nama, waktu, IP, hash) yang **terisi otomatis** dari data Sales Agreement. Template yang sama di-embed di halaman `/sign`, sehingga yang dibaca Customer sama persis dengan dokumen resmi |
+| SPEC-2-C-2 | Create print format: Print Format Sales Agreement | Print Format **"Print Format Sales Agreement"** (Jinja, Standard, default untuk DocType Sales Agreement) berisi nomor perjanjian & pesanan, data Customer, tabel item, pajak, grand total, S&K, serta blok tanda tangan (gambar, nama, waktu, IP, hash) yang **terisi otomatis** dari data Sales Agreement. Template yang sama di-embed di halaman `/sign`, sehingga yang dibaca Customer sama persis dengan dokumen resmi |
 | SPEC-2-C-3 | Add logic: freeze signed PDF | Saat status menjadi Signed, sistem membuat PDF dari Print Format tersebut, meng-attach-nya ke Sales Agreement (field `signed_pdf`) dan Sales Order, serta melampirkannya pada email link pembayaran. PDF menjadi salinan permanen isi yang disetujui |
 
 ### 3.2.4 Form Elements
@@ -680,7 +680,7 @@ Menyediakan halaman sederhana yang dapat dibuka Customer **tanpa login** melalui
 
 | ID Spesifikasi | Deskripsi Spesifikasi | Aturan Bisnis/Ketergantungan Data |
 | ----- | ----- | ----- |
-| SPEC-5-A-1 | Create web page: Halaman Tanda Tangan (`/sign`) | Menampilkan dokumen perjanjian dari Print Format "Sales Agreement" (nomor & tanggal pesanan, nama Customer, tabel item, pajak, grand total, S&K), tombol **Cetak / Simpan PDF**, input nama, kotak tanda tangan menggunakan jSignature bawaan Frappe (dengan tombol Hapus), checkbox persetujuan, tombol **Tolak** dan **Tanda Tangani** |
+| SPEC-5-A-1 | Create web page: Halaman Tanda Tangan (`/sign`) | Menampilkan dokumen perjanjian dari Print Format "Print Format Sales Agreement" (nomor & tanggal pesanan, nama Customer, tabel item, pajak, grand total, S&K), tombol **Cetak / Simpan PDF**, input nama, kotak tanda tangan menggunakan jSignature bawaan Frappe (dengan tombol Hapus), checkbox persetujuan, tombol **Tolak** dan **Tanda Tangani** |
 | SPEC-5-A-2 | Create web page: Halaman Pembayaran (`/pay`) | Menampilkan nomor pesanan, nama Customer, total tagihan, masa berlaku, status percobaan terakhir, sisa percobaan, tombol **Bayar Sekarang** |
 | SPEC-5-A-3 | Create web page: Halaman Gateway Simulasi (`/pay/gateway`) | Menampilkan nominal dan nomor transaksi, tombol **Simulasikan Pembayaran Berhasil** dan **Simulasikan Pembayaran Gagal** |
 | SPEC-5-A-4 | Add rule: data exposure | Halaman hanya menampilkan data pesanan yang terkait dengan link tersebut |
@@ -727,7 +727,7 @@ Menyediakan halaman sederhana yang dapat dibuka Customer **tanpa login** melalui
 ├────────────────────────────────────────────────────┤
 │  Total Tagihan              Rp 5.550.000           │
 │  Berlaku sampai             8 Des 2026, 14:21      │
-│  Status                     Menunggu Pembayaran    │
+│  Status                     Awaiting Payment    │
 │                                                    │
 │  ⚠ Percobaan terakhir gagal. Sisa percobaan: 4     │
 │                                                    │
@@ -782,11 +782,11 @@ Memberi tahu Customer dan Sales Rep secara otomatis pada setiap tahap penting. N
 | ----- | ----- | ----- | ----- | ----- | ----- |
 | SPEC-6-A-1 | E-Sign: Signing Request | Email dari kode | Perjanjian dibuat / Resend | Customer | Nomor pesanan, total, tombol **Tinjau & Tanda Tangani**, masa berlaku |
 | SPEC-6-A-2 | E-Sign: Payment Request | Email dari kode | Perjanjian ditandatangani / Resend | Customer | Total tagihan, tombol **Bayar Sekarang**, masa berlaku, lampiran **PDF perjanjian yang sudah ditandatangani** |
-| SPEC-6-A-3 | E-Sign: Payment Receipt | Notification (Email) | Payment Link: status berubah menjadi Paid | Customer (field `customer_email`) | Nomor pesanan, nominal, tanggal bayar, nomor Payment Entry |
-| SPEC-6-A-4 | E-Sign: Agreement Rejected | Notification (Email + System Notification) | Sales Agreement: status berubah menjadi Rejected | Sales Rep (field `sales_person`) | Nomor pesanan, nama Customer, alasan penolakan |
-| SPEC-6-A-5 | E-Sign: Agreement Expired | Notification (Email + System Notification) | Sales Agreement: status berubah menjadi Expired | Sales Rep (field `sales_person`) | Pesanan yang perlu dikirim ulang link tanda tangannya |
-| SPEC-6-A-6 | E-Sign: Order Paid | Notification (Email + System Notification) | Payment Link: status berubah menjadi Paid | Sales Rep (field `sales_person`) | Pesanan lunas & siap diproses |
-| SPEC-6-A-7 | E-Sign: Payment Link Expired / Cancelled | Notification (Email + System Notification) | Payment Link: status berubah menjadi Expired atau Cancelled | Sales Rep (field `sales_person`) | Pesanan yang perlu dikirim ulang link pembayarannya, beserta alasan |
+| SPEC-6-A-3 | E-Sign Payment Receipt | Notification (Email) | Payment Link: status berubah menjadi Paid | Customer (field `customer_email`) | Nomor pesanan, nominal, tanggal bayar, nomor Payment Entry |
+| SPEC-6-A-4 | E-Sign Agreement Rejected | Notification (Email + System Notification) | Sales Agreement: status berubah menjadi Rejected | Sales Rep (field `sales_person`) | Nomor pesanan, nama Customer, alasan penolakan |
+| SPEC-6-A-5 | E-Sign Agreement Expired | Notification (Email + System Notification) | Sales Agreement: status berubah menjadi Expired | Sales Rep (field `sales_person`) | Pesanan yang perlu dikirim ulang link tanda tangannya |
+| SPEC-6-A-6 | E-Sign Order Paid | Notification (Email + System Notification) | Payment Link: status berubah menjadi Paid | Sales Rep (field `sales_person`) | Pesanan lunas & siap diproses |
+| SPEC-6-A-7 | E-Sign Payment Link Expired / Cancelled | Notification (Email + System Notification) | Payment Link: status berubah menjadi Expired atau Cancelled | Sales Rep (field `sales_person`) | Pesanan yang perlu dikirim ulang link pembayarannya, beserta alasan |
 
 ### 3.6.3 Pengaturan Notification
 
@@ -829,7 +829,7 @@ Mencatat seluruh aktivitas penting setiap pesanan (siapa, kapan, apa) sebagai je
 | **Pemicu** | User membuka Workspace Sales E-Sign |
 | **Pra-kondisi** | User memiliki role Sales Manager |
 | **Pasca-kondisi** | Ringkasan status tampil |
-| **Skenario Sukses Utama** | 1. Buka Workspace **Sales E-Sign**<br/>2. Lihat kartu angka: Menunggu Tanda Tangan, Menunggu Pembayaran, Lunas Bulan Ini, Ditolak/Kedaluwarsa<br/>3. Klik kartu untuk melihat daftar pesanan terkait |
+| **Skenario Sukses Utama** | 1. Buka Workspace **Sales E-Sign**<br/>2. Lihat kartu angka: Awaiting Signature, Awaiting Payment, Paid This Month, Ditolak/Kedaluwarsa<br/>3. Klik kartu untuk melihat daftar pesanan terkait |
 | **Ekstensi** | — |
 | **Prioritas** | Low |
 | **Persyaratan Khusus** | — |
@@ -841,7 +841,7 @@ Mencatat seluruh aktivitas penting setiap pesanan (siapa, kapan, apa) sebagai je
 | ----- | ----- | ----- |
 | SPEC-7-A-1 | Create doctype: Order Activity Log | module: Sales Esign<br/>naming: hash<br/>Read only; hanya System Manager yang dapat menghapus |
 | SPEC-7-A-2 | Add logic: log events | Setiap perubahan status Sales Agreement, Payment Link, dan Payment Attempt dicatat. Event: Agreement Created, Signing Link Sent, Agreement Viewed, Agreement Signed, Agreement Rejected, Agreement Expired, Agreement Cancelled, Signing Link Resent, Payment Link Created, Payment Link Sent, Payment Initiated, Payment Succeeded, Payment Failed, Payment Link Expired, Payment Link Cancelled, Payment Entry Created, Payment Entry Cancelled, Order Changed |
-| SPEC-7-B-1 | Create workspace: Sales E-Sign | Shortcut: Sales Order, Sales Agreement, Payment Link, Payment Attempt, Order Activity Log, Sales E-Sign Settings. Number card: Menunggu Tanda Tangan, Menunggu Pembayaran, Lunas Bulan Ini, Ditolak/Kedaluwarsa |
+| SPEC-7-B-1 | Create workspace: Sales E-Sign | Shortcut: Sales Order, Sales Agreement, Payment Link, Payment Attempt, Order Activity Log, Sales E-Sign Settings. Number card: Awaiting Signature, Awaiting Payment, Paid This Month, Ditolak/Kedaluwarsa |
 
 ### 3.7.4 Form Elements
 

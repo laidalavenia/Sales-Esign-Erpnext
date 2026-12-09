@@ -1183,7 +1183,7 @@ Permission: user harus punya hak read pada Sales Order tersebut.
 
 **Workspace "Sales E-Sign"**
 - Shortcut: Sales Order, Sales Agreement, Payment Link, Settings.
-- Number card: *Menunggu Tanda Tangan*, *Menunggu Pembayaran*, *Lunas Bulan Ini*.
+- Number card: *Awaiting Signature*, *Awaiting Payment*, *Paid This Month*.
 
 ### 14.2 Portal (publik — Customer)
 
@@ -1225,10 +1225,10 @@ Halaman hasil: *Berhasil ditandatangani* (+ tombol lanjut bayar), *Ditolak*, *Ke
 |---|---|---|---|
 | E-Sign: Signing Request | Agreement dibuat / resend | Customer | Nomor order, total, link `/sign`, masa berlaku |
 | E-Sign: Payment Request | Agreement Signed / resend | Customer | Total, link `/pay`, masa berlaku |
-| E-Sign: Payment Receipt | Payment sukses | Customer | Nomor order, jumlah, tanggal, nomor Payment Entry |
-| E-Sign: Agreement Rejected | Customer menolak | Sales Rep | Alasan penolakan |
-| E-Sign: Order Paid | Payment sukses | Sales Rep | Order siap diproses |
-| E-Sign: Link Expired | Scheduler | Sales Rep | Order mana yang perlu ditindaklanjuti |
+| E-Sign Payment Receipt | Payment sukses | Customer | Nomor order, jumlah, tanggal, nomor Payment Entry |
+| E-Sign Agreement Rejected | Customer menolak | Sales Rep | Alasan penolakan |
+| E-Sign Order Paid | Payment sukses | Sales Rep | Order siap diproses |
+| E-Sign Payment Link Expired | Scheduler | Sales Rep | Order mana yang perlu ditindaklanjuti |
 
 Di lingkungan development, email dapat dilihat di **Email Queue** (Desk) atau ditangkap dengan **Mailpit** (lihat §17).
 
