@@ -155,6 +155,9 @@ doc_events = {
 		"before_cancel": "sales_esign.overrides.sales_order.before_cancel",
 		"on_cancel": "sales_esign.overrides.sales_order.on_cancel",
 	},
+	"Payment Entry": {
+		"on_cancel": "sales_esign.overrides.payment_entry.on_cancel",
+	},
 }
 
 # Scheduled Tasks
