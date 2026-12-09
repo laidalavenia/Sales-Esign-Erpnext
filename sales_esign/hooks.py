@@ -248,3 +248,12 @@ after_install = "sales_esign.install.after_install"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Fixtures
+# --------
+# Sales Order customizations stored in the database
+
+fixtures = [
+	{"dt": "Custom Field", "filters": [["module", "=", "Sales Esign"]]},
+	{"dt": "Property Setter", "filters": [["module", "=", "Sales Esign"]]},
+]
