@@ -4,93 +4,93 @@
 <style>
   .agr { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #222; }
   .agr h2 { font-size: 18px; margin: 0 0 4px; }
-  .agr .muted { color: #666; }
+  .agr-muted { color: #666; }
   .agr table { width: 100%; border-collapse: collapse; }
-  .agr .head td { padding: 3px 0; vertical-align: top; }
-  .agr .head td.label { width: 22%; color: #666; }
-  .agr .items { margin-top: 14px; }
-  .agr .items th { background: #f4f4f4; text-align: left; }
-  .agr .items th, .agr .items td { border-bottom: 1px solid #ddd; padding: 6px; }
-  .agr .num { text-align: right; white-space: nowrap; }
-  .agr .totals td { padding: 4px 6px; }
-  .agr .totals .grand td { font-weight: bold; border-top: 2px solid #222; }
-  .agr .terms { border: 1px solid #ddd; padding: 10px; margin-top: 6px; }
-  .agr .sign { margin-top: 24px; width: 50%; }
-  .agr .sign img { height: 80px; }
-  .agr .sign .line { border-top: 1px solid #222; padding-top: 4px; }
-  .agr .stamp { display: inline-block; padding: 2px 10px; border: 2px solid; border-radius: 4px; font-weight: bold; }
-  .agr .stamp.signed { color: #1a7f37; }
-  .agr .stamp.void { color: #b42318; }
-  .agr .audit { margin-top: 6px; font-size: 10px; color: #666; word-break: break-all; }
+  .agr-head td { padding: 3px 0; vertical-align: top; }
+  .agr-head td.agr-label { width: 22%; color: #666; }
+  .agr-items { margin-top: 14px; }
+  .agr-items th { background: #f4f4f4; text-align: left; }
+  .agr-items th, .agr-items td { border-bottom: 1px solid #ddd; padding: 6px; }
+  .agr-num, .agr-items th.agr-num { text-align: right; white-space: nowrap; }
+  .agr-totals td { padding: 4px 6px; }
+  .agr-totals .agr-grand td { font-weight: bold; border-top: 2px solid #222; }
+  .agr-terms { border: 1px solid #ddd; padding: 10px; margin-top: 6px; }
+  .agr-sign { margin-top: 24px; width: 50%; }
+  .agr-sign img { height: 80px; }
+  .agr-sign .agr-line { border-top: 1px solid #222; padding-top: 4px; }
+  .agr-stamp { display: inline-block; padding: 2px 10px; border: 2px solid; border-radius: 4px; font-weight: bold; }
+  .agr-stamp.agr-signed { color: #1a7f37; }
+  .agr-stamp.agr-void { color: #b42318; }
+  .agr-audit { margin-top: 6px; font-size: 10px; color: #666; word-break: break-all; }
 </style>
 
 <div class="agr">
   <h2>Order Agreement</h2>
-  <div class="muted">{{ so.company }}</div>
+  <div class="agr-muted">{{ so.company }}</div>
 
-  <table class="head" style="margin-top: 12px">
+  <table class="agr-head" style="margin-top: 12px">
     <tr>
-      <td class="label">Agreement No.</td><td>{{ doc.name }}</td>
-      <td class="label">Order No.</td><td>{{ doc.sales_order }}</td>
+      <td class="agr-label">Agreement No.</td><td>{{ doc.name }}</td>
+      <td class="agr-label">Order No.</td><td>{{ doc.sales_order }}</td>
     </tr>
     <tr>
-      <td class="label">Customer</td><td>{{ doc.customer_name | e }}</td>
-      <td class="label">Order Date</td><td>{{ frappe.utils.formatdate(so.transaction_date) }}</td>
+      <td class="agr-label">Customer</td><td>{{ doc.customer_name | e }}</td>
+      <td class="agr-label">Order Date</td><td>{{ frappe.utils.formatdate(so.transaction_date) }}</td>
     </tr>
     <tr>
-      <td class="label">Status</td>
+      <td class="agr-label">Status</td>
       <td>
-        {%- if doc.status == "Signed" -%}<span class="stamp signed">SIGNED</span>
-        {%- elif doc.status in ("Rejected", "Cancelled", "Expired") -%}<span class="stamp void">{{ doc.status | upper }}</span>
+        {%- if doc.status == "Signed" -%}<span class="agr-stamp agr-signed">SIGNED</span>
+        {%- elif doc.status in ("Rejected", "Cancelled", "Expired") -%}<span class="agr-stamp agr-void">{{ doc.status | upper }}</span>
         {%- else -%}{{ doc.status }}{%- endif -%}
       </td>
-      <td class="label">Valid Until</td><td>{{ frappe.utils.format_datetime(doc.expires_at) }}</td>
+      <td class="agr-label">Valid Until</td><td>{{ frappe.utils.format_datetime(doc.expires_at) }}</td>
     </tr>
   </table>
 
-  <table class="items">
+  <table class="agr-items">
     <thead>
-      <tr><th>No</th><th>Item</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr>
+      <tr><th>No</th><th>Item</th><th class="agr-num">Qty</th><th class="agr-num">Rate</th><th class="agr-num">Amount</th></tr>
     </thead>
     <tbody>
       {%- for row in so.items %}
       <tr>
         <td>{{ row.idx }}</td>
         <td>{{ row.item_name | e }}</td>
-        <td class="num">{{ frappe.utils.flt(row.qty) }} {{ row.uom }}</td>
-        <td class="num">{{ money(row.rate, currency=so.currency) }}</td>
-        <td class="num">{{ money(row.amount, currency=so.currency) }}</td>
+        <td class="agr-num">{{ row.get_formatted("qty") }} {{ row.uom }}</td>
+        <td class="agr-num">{{ money(row.rate, currency=so.currency) }}</td>
+        <td class="agr-num">{{ money(row.amount, currency=so.currency) }}</td>
       </tr>
       {%- endfor %}
     </tbody>
   </table>
 
-  <table class="totals" style="width: 45%; margin-left: auto; margin-top: 8px">
-    <tr><td>Total</td><td class="num">{{ money(so.total, currency=so.currency) }}</td></tr>
+  <table class="agr-totals" style="width: 45%; margin-left: auto; margin-top: 8px">
+    <tr><td>Total</td><td class="agr-num">{{ money(so.total, currency=so.currency) }}</td></tr>
     {%- for tax in so.taxes %}
-    <tr><td>{{ tax.description | e }}</td><td class="num">{{ money(tax.tax_amount, currency=so.currency) }}</td></tr>
+    <tr><td>{{ tax.description | e }}</td><td class="agr-num">{{ money(tax.tax_amount, currency=so.currency) }}</td></tr>
     {%- endfor %}
     {%- if so.discount_amount %}
-    <tr><td>Discount</td><td class="num">- {{ money(so.discount_amount, currency=so.currency) }}</td></tr>
+    <tr><td>Discount</td><td class="agr-num">- {{ money(so.discount_amount, currency=so.currency) }}</td></tr>
     {%- endif %}
-    <tr class="grand"><td>Grand Total</td><td class="num">{{ money(doc.grand_total, currency=doc.currency) }}</td></tr>
+    <tr class="agr-grand"><td>Grand Total</td><td class="agr-num">{{ money(doc.grand_total, currency=doc.currency) }}</td></tr>
   </table>
 
   <h4 style="margin-top: 18px">Terms and Conditions</h4>
-  <div class="terms">{{ doc.terms }}</div>
+  <div class="agr-terms">{{ doc.terms }}</div>
 
-  <div class="sign">
+  <div class="agr-sign">
     {%- if doc.status == "Signed" and doc.signature %}
       <img src="{{ doc.signature }}" alt="Signature">
-      <div class="line">{{ doc.signer_name | e }}</div>
-      <div class="muted">Signed {{ frappe.utils.format_datetime(doc.signed_at) }}</div>
-      <div class="audit">IP {{ doc.signer_ip }} · Hash {{ doc.document_hash }}</div>
+      <div class="agr-line">{{ doc.signer_name | e }}</div>
+      <div class="agr-muted">Signed {{ frappe.utils.format_datetime(doc.signed_at) }}</div>
+      <div class="agr-audit">IP {{ doc.signer_ip }} · Hash {{ doc.document_hash }}</div>
     {%- elif doc.status == "Rejected" %}
-      <div class="muted">Rejected {{ frappe.utils.format_datetime(doc.rejected_at) }}: {{ doc.rejection_reason | e }}</div>
+      <div class="agr-muted">Rejected {{ frappe.utils.format_datetime(doc.rejected_at) }}: {{ doc.rejection_reason | e }}</div>
     {%- else %}
       <div style="height: 80px"></div>
-      <div class="line">{{ doc.customer_name | e }}</div>
-      <div class="muted">(Not signed yet)</div>
+      <div class="agr-line">{{ doc.customer_name | e }}</div>
+      <div class="agr-muted">(Not signed yet)</div>
     {%- endif %}
   </div>
 </div>
