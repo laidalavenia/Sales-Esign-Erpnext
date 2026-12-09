@@ -592,6 +592,7 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 - **Bahasa**: seluruh teks aplikasi (pesan error, halaman customer, email, notifikasi, print format) berbahasa **Inggris**. Di test case, teks aplikasi ditulis **tebal dalam tanda kutip** diikuti *(artinya: …)* sebagai terjemahan.
 
 - **Email**: site belum memiliki Email Account outgoing, sehingga email hanya masuk **Email Queue** (`/app/email-queue`) dan tidak benar-benar terkirim. Isi email dapat dilihat di dokumen Email Queue.
+- **Pengiriman email**: email baru berstatus **Not Sent** di Email Queue sampai job `frappe.email.queue.flush` berjalan (± tiap 4 menit). Untuk mengirim segera: `bench --site site.com execute frappe.email.queue.flush` atau buka Email Queue → **Send Now**.
 - **Link customer**: tombol *Copy Signing Link* / *Copy Payment Link* selalu membuat token baru; link sebelumnya (termasuk di email) menjadi tidak berlaku.
 - **Penomoran** (`SAL-ORD-2026-00001`, `AGR-2026-00001`, `PL-2026-00001`, `ACC-PAY-2026-00001`) adalah contoh pada database bersih; sesuaikan dengan nomor yang muncul.
 - **Notifikasi lonceng** hanya tampil bagi user penerima (Sales Rep = pembuat SO). Login sebagai SR untuk mengecek.
