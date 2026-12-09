@@ -462,7 +462,7 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 |---|---|---|---|---|---|---|
 | 1 | SR | Pada SO dengan agreement `Pending`/`Viewed` (mis. agreement baru dari TC-11) → **Copy Signing Link** → simpan sebagai *Link A* | — | Link A tersalin | | |
 | 2 | SR | **Copy Signing Link** lagi → *Link B* | — | Link B berbeda dari Link A | | |
-| 3 | CUST | Buka Link A | — | **"Invalid link."** *(artinya: Link tidak valid.)* | | |
+| 3 | CUST | Buka Link A | — | **"This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative."** *(artinya: Link tidak valid atau sudah diganti. Gunakan link terbaru yang dikirim ke email Anda, atau hubungi sales Anda.)* | | |
 | 4 | CUST | Buka Link B | — | Halaman perjanjian tampil normal | | |
 | 5 | SR | **Resend Signing Link** | — | Alert **"Link sent to <email customer>"** *(artinya: Link dikirim ke <email customer>)*; email baru di Email Queue; log `Signing Link Resent` | | |
 | 6 | SR | Pada SO yang agreement-nya `Signed`/`Rejected` | — | Tombol Resend/Copy Signing Link **tidak tampil** | | |
@@ -500,9 +500,9 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | CUST | Buka `http://site.localhost:8000/sign?token=salah` | token `salah` | **"Invalid link."** *(artinya: Link tidak valid.)* | | |
-| 2 | CUST | Buka `http://site.localhost:8000/sign` (tanpa token) | — | **"Invalid link."** *(artinya: Link tidak valid.)* | | |
-| 3 | CUST | Buka `http://site.localhost:8000/pay?token=salah` | — | **"Invalid link."** *(artinya: Link tidak valid.)* | | |
+| 1 | CUST | Buka `http://site.localhost:8000/sign?token=salah` | token `salah` | **"This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative."** *(artinya: Link tidak valid atau sudah diganti. Gunakan link terbaru yang dikirim ke email Anda, atau hubungi sales Anda.)* | | |
+| 2 | CUST | Buka `http://site.localhost:8000/sign` (tanpa token) | — | **"This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative."** *(artinya: Link tidak valid atau sudah diganti. Gunakan link terbaru yang dikirim ke email Anda, atau hubungi sales Anda.)* | | |
+| 3 | CUST | Buka `http://site.localhost:8000/pay?token=salah` | — | **"This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative."** *(artinya: Link tidak valid atau sudah diganti. Gunakan link terbaru yang dikirim ke email Anda, atau hubungi sales Anda.)* | | |
 | 4 | CUST | Buka `http://site.localhost:8000/pay/gateway?ref=SIM-SALAH` | — | **"Transaction not found."** *(artinya: Transaksi tidak ditemukan.)* | | |
 
 ---
