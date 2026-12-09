@@ -411,7 +411,7 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 |---|---|---|---|---|---|---|
 | 1 | SR (Rina), SM (Dedi) | Buat **SO standar** (`SAL-ORD-2026-00003`) → Submit for Approval (Rina) → Approve (Dedi) → Copy Signing Link (Rina) | — | `AGR-2026-00003` Pending | | |
 | 2 | CUST (Andi) | Buka link → tanda tangani (**jangan bayar**) | Nama `Andi Wijaya` | Agreement Signed; `PL-2026-0000X` Unpaid; simpan URL `/pay` | | |
-| 3 | SM (Dedi) | Login **SM** → di SO klik **Update Items** → ubah Qty `WP-STD-01` 1 → 2 → **Update** | Qty 2 | Update berhasil; Grand Total baru **Rp 14.850.000** (Net 13.500.000 + VAT 1.350.000) | | |
+| 3 | SM (Dedi) | Login Dedi → di SO klik tombol **Update Items** (kanan atas, **bukan** tabel Items di form — tabel itu read-only setelah submit) → di dialog ubah Qty `WP-STD-01` 1 → 2 → **Update** | Qty 2 | Update berhasil; Grand Total baru **Rp 14.850.000** (Net 13.500.000 + VAT 1.350.000) | | |
 | 4 | SR (Rina) | Reload SO | — | Agreement Status `Pending`; Sales Agreement = **agreement baru** (`AGR-2026-0000Y`); Payment Status `Not Applicable`; Payment Link kosong | | |
 | 5 | SR (Rina) | Buka agreement lama `AGR-2026-00003` | — | Status `Cancelled`, Cancel Reason **"Sales Order changed"** *(artinya: Sales Order diubah)* | | |
 | 6 | SR (Rina) | Buka agreement baru | — | Status `Pending`; **Replaces Agreement** = `AGR-2026-00003`; Grand Total 14.850.000 | | |
@@ -427,7 +427,7 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SM (Dedi) | **Update Items** → Qty `WP-STD-01` 1 → 2 → Update | Qty 2 | Ditolak: **"This order has been paid and can no longer be changed."** *(artinya: Pesanan sudah dibayar dan tidak dapat diubah.)* | | |
+| 1 | SM (Dedi) | Klik tombol **Update Items** → di dialog ubah Qty `WP-STD-01` 1 → 2 → **Update** | Qty 2 | Ditolak: **"This order has been paid and can no longer be changed."** *(artinya: Pesanan sudah dibayar dan tidak dapat diubah.)* | | |
 | 2 | SM (Dedi) | Login Dedi → **Actions → Cancel** | — | Ditolak: **"This order has been paid. Cancel the Payment Entry first."** *(artinya: Pesanan sudah dibayar. Batalkan Payment Entry terlebih dahulu.)*; Workflow State tetap `Approved` | | |
 
 ---
