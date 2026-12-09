@@ -30,6 +30,9 @@ class SalesAgreement(Document):
 		before = self.get_doc_before_save()
 		if not before or before.status == self.status:
 			return
+		# Status only moves through the mark_* methods, never through a form or REST update
+		if not self.flags.system_update:
+			frappe.throw(_("Status is managed by the system and cannot be changed manually."), InvalidStateError)
 		if self.status not in TRANSITIONS.get(before.status, ()):
 			frappe.throw(
 				_("Status Sales Agreement tidak dapat diubah dari {0} ke {1}.").format(
@@ -54,7 +57,7 @@ class SalesAgreement(Document):
 	def mark_viewed(self):
 		self.status = "Viewed"
 		self.viewed_at = now_datetime()
-		self.save(ignore_permissions=True)
+		self.system_save()
 
 	def mark_signed(self, signer_name, signature, ip=None, user_agent=None):
 		self.status = "Signed"
@@ -63,22 +66,22 @@ class SalesAgreement(Document):
 		self.signed_at = now_datetime()
 		self.signer_ip = ip
 		self.signer_user_agent = user_agent
-		self.save(ignore_permissions=True)
+		self.system_save()
 
 	def mark_rejected(self, reason):
 		self.status = "Rejected"
 		self.rejection_reason = reason
 		self.rejected_at = now_datetime()
-		self.save(ignore_permissions=True)
+		self.system_save()
 
 	def mark_expired(self):
 		self.status = "Expired"
-		self.save(ignore_permissions=True)
+		self.system_save()
 
 	def mark_cancelled(self, reason):
 		self.status = "Cancelled"
 		self.cancel_reason = reason
-		self.save(ignore_permissions=True)
+		self.system_save()
 
 	def reissue(self, token_hash, expires_at):
 		"""New token for a resend; the previous link stops working."""
@@ -86,4 +89,8 @@ class SalesAgreement(Document):
 		self.token_hash = token_hash
 		self.expires_at = expires_at
 		self.sent_at = now_datetime()
+		self.system_save()
+
+	def system_save(self):
+		self.flags.system_update = True
 		self.save(ignore_permissions=True)
