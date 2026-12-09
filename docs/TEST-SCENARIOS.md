@@ -409,7 +409,7 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 |---|---|---|---|---|---|---|
 | 1 | SR, SM | Buat **SO standar** (`SAL-ORD-2026-00003`) → Submit for Approval (SR) → Approve (SM) → Copy Signing Link (SR) | — | `AGR-2026-00003` Pending | | |
 | 2 | CUST | Buka link → tanda tangani (**jangan bayar**) | Nama `Andi Wijaya` | Agreement Signed; `PL-2026-0000X` Unpaid; simpan URL `/pay` | | |
-| 3 | SR | Di SO klik **Update Items** → ubah Qty `WP-STD-01` 1 → 2 → **Update** | Qty 2 | Update berhasil; Grand Total baru **Rp 14.850.000** (Net 13.500.000 + VAT 1.350.000) | | |
+| 3 | SM | Login **SM** → di SO klik **Update Items** → ubah Qty `WP-STD-01` 1 → 2 → **Update** | Qty 2 | Update berhasil; Grand Total baru **Rp 14.850.000** (Net 13.500.000 + VAT 1.350.000) | | |
 | 4 | SR | Reload SO | — | Agreement Status `Pending`; Sales Agreement = **agreement baru** (`AGR-2026-0000Y`); Payment Status `Not Applicable`; Payment Link kosong | | |
 | 5 | SR | Buka agreement lama `AGR-2026-00003` | — | Status `Cancelled`, Cancel Reason "Sales Order diubah" | | |
 | 6 | SR | Buka agreement baru | — | Status `Pending`; **Replaces Agreement** = `AGR-2026-00003`; Grand Total 14.850.000 | | |
@@ -425,7 +425,7 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SR | **Update Items** → Qty `WP-STD-01` 1 → 2 → Update | Qty 2 | Ditolak: "Pesanan sudah dibayar dan tidak dapat diubah." | | |
+| 1 | SM | **Update Items** → Qty `WP-STD-01` 1 → 2 → Update | Qty 2 | Ditolak: "Pesanan sudah dibayar dan tidak dapat diubah." | | |
 | 2 | SM | Login SM → **Actions → Cancel** | — | Ditolak: "Pesanan sudah dibayar. Batalkan Payment Entry terlebih dahulu."; Workflow State tetap `Approved` | | |
 
 ---
@@ -554,6 +554,7 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 | 4 | SR | Ubah Qty `AP-ROOM-01` → `2` → Save → **Submit for Approval** | Qty 2 | `Pending Approval` | | |
 | 5 | SM | **Actions → Approve** | — | `Approved`; Sales Agreement dibuat dengan Grand Total baru (Net 12.000.000 + VAT 1.200.000 = **Rp 13.200.000**) | | |
 | 6 | SM | Buat SO standar **atas nama Dedi sendiri** → Submit for Approval → buka **Actions** | — | Aksi **Approve** tidak tersedia untuk Dedi (self-approval dinonaktifkan); harus di-approve Sales Manager lain atau Administrator | | |
+| 7 | SR | Pada SO berstatus `Approved`, klik **Update Items** → ubah Qty → Update | — | Ditolak: "You are not allowed to update as per the conditions set in Sales Order Approval Workflow." — perubahan setelah approval hanya oleh Sales Manager | | |
 
 ---
 
