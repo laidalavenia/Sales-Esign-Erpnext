@@ -1,17 +1,17 @@
-<p>Yth. Pelanggan,</p>
+<p>Dear Customer,</p>
 
-<p>Terima kasih, perjanjian pesanan <strong>{{ link.sales_order }}</strong> sudah ditandatangani.
-Salinan perjanjian terlampir (jika tersedia). Silakan selesaikan pembayaran berikut:</p>
+<p>Thank you, the agreement for order <strong>{{ link.sales_order }}</strong> has been signed.
+A copy of the signed agreement is attached (if available). Please complete the payment below:</p>
 
 <table cellpadding="4">
-  <tr><td>No. Pesanan</td><td><strong>{{ link.sales_order }}</strong></td></tr>
-  <tr><td>Jumlah</td><td><strong>{{ frappe.utils.fmt_money(link.amount, currency=link.currency) }}</strong></td></tr>
-  <tr><td>Berlaku s/d</td><td>{{ frappe.utils.format_datetime(link.expires_at) }}</td></tr>
+  <tr><td>Order No.</td><td><strong>{{ link.sales_order }}</strong></td></tr>
+  <tr><td>Amount</td><td><strong>{{ frappe.utils.fmt_money(link.amount, currency=link.currency) }}</strong></td></tr>
+  <tr><td>Valid Until</td><td>{{ frappe.utils.format_datetime(link.expires_at) }}</td></tr>
 </table>
 
 <p style="margin: 20px 0">
-  <a href="{{ url }}" style="background: #2490ef; color: #fff; padding: 10px 18px; border-radius: 6px; text-decoration: none">Bayar Sekarang</a>
+  <a href="{{ url }}" style="background: #2490ef; color: #fff; padding: 10px 18px; border-radius: 6px; text-decoration: none">Pay Now</a>
 </p>
 
-<p style="color: #666; font-size: 12px">Jika tombol tidak berfungsi, salin link berikut ke browser:<br>{{ url }}</p>
-<p style="color: #666; font-size: 12px">Link ini bersifat pribadi. Jangan bagikan ke orang lain.</p>
+<p style="color: #666; font-size: 12px">If the button does not work, copy this link into your browser:<br>{{ url }}</p>
+<p style="color: #666; font-size: 12px">This link is personal. Please do not share it.</p>

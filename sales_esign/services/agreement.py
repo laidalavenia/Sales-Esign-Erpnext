@@ -38,7 +38,7 @@ def get_active_agreement(sales_order_name):
 
 def create_agreement(sales_order, replaces=None):
 	if get_active_agreement(sales_order.name):
-		frappe.throw(_("Sales Order ini sudah memiliki agreement aktif."), InvalidStateError)
+		frappe.throw(_("This Sales Order already has an active agreement."), InvalidStateError)
 
 	terms = get_terms(sales_order)
 	raw_token = generate_token()
@@ -79,7 +79,7 @@ def create_agreement(sales_order, replaces=None):
 def get_agreement_by_token(token, for_update=False):
 	name = frappe.db.get_value("Sales Agreement", {"token_hash": hash_token(token)}, "name") if token else None
 	if not name:
-		frappe.throw(_("Link tidak valid."), InvalidTokenError)
+		frappe.throw(_("Invalid link."), InvalidTokenError)
 	return frappe.get_doc("Sales Agreement", name, for_update=for_update)
 
 
@@ -89,17 +89,17 @@ def load_for_page(token):
 	try:
 		agreement = get_agreement_by_token(token)
 	except InvalidTokenError:
-		out.error = _("Link tidak valid.")
+		out.error = _("Invalid link.")
 		return out
 
 	if agreement.status in ("Pending", "Viewed") and agreement.is_link_expired():
 		expire(agreement)
 
 	if agreement.status == "Expired":
-		out.error = _("Link sudah kedaluwarsa. Silakan hubungi sales Anda.")
+		out.error = _("This link has expired. Please contact your sales representative.")
 		return out
 	if agreement.status == "Cancelled":
-		out.error = _("Link ini sudah tidak berlaku. Silakan hubungi sales Anda.")
+		out.error = _("This link is no longer valid. Please contact your sales representative.")
 		return out
 
 	if agreement.status == "Pending":
@@ -115,9 +115,9 @@ def load_for_page(token):
 			actor=agreement.customer_email,
 		)
 	elif agreement.status == "Signed":
-		out.notice = _("Perjanjian ini sudah ditandatangani. Link pembayaran telah dikirim ke email Anda.")
+		out.notice = _("This agreement has been signed. The payment link has been sent to your email.")
 	elif agreement.status == "Rejected":
-		out.notice = _("Perjanjian ini sudah ditolak.")
+		out.notice = _("This agreement has been rejected.")
 
 	out.agreement = agreement
 	return out
@@ -126,16 +126,16 @@ def load_for_page(token):
 def validate_signer_name(signer_name):
 	signer_name = (signer_name or "").strip()
 	if not 3 <= len(signer_name) <= 140:
-		frappe.throw(_("Nama lengkap wajib diisi (3–140 karakter)."))
+		frappe.throw(_("Full name is required (3–140 characters)."))
 	return signer_name
 
 
 def validate_signature_image(signature):
 	prefix = "data:image/png;base64,"
 	if not signature or not signature.startswith(prefix) or len(signature) <= len(prefix) + 100:
-		frappe.throw(_("Tanda tangan wajib diisi."))
+		frappe.throw(_("Signature is required."))
 	if len(signature) > MAX_SIGNATURE_BYTES:
-		frappe.throw(_("Ukuran gambar tanda tangan terlalu besar."))
+		frappe.throw(_("The signature image is too large."))
 	return signature
 
 
@@ -143,7 +143,7 @@ def assert_order_unchanged(agreement):
 	sales_order = frappe.get_doc("Sales Order", agreement.sales_order)
 	if compute_document_hash(sales_order, agreement.terms) != agreement.document_hash:
 		frappe.throw(
-			_("Pesanan telah berubah sejak perjanjian dibuat. Silakan hubungi sales Anda."), InvalidStateError
+			_("The order has changed since the agreement was created. Please contact your sales representative."), InvalidStateError
 		)
 
 
@@ -154,7 +154,7 @@ def sign(agreement, signer_name, signature, agree_terms, ip=None, user_agent=Non
 	signer_name = validate_signer_name(signer_name)
 	validate_signature_image(signature)
 	if not cint(agree_terms):
-		frappe.throw(_("Anda harus menyetujui syarat & ketentuan."))
+		frappe.throw(_("You must agree to the terms and conditions."))
 	assert_order_unchanged(agreement)
 
 	from_status = agreement.status
@@ -182,7 +182,7 @@ def reject(agreement, reason):
 	agreement.assert_signable()
 	reason = strip_html(reason or "").strip()
 	if len(reason) < 5:
-		frappe.throw(_("Alasan penolakan wajib diisi (minimal 5 karakter)."))
+		frappe.throw(_("A rejection reason is required (at least 5 characters)."))
 
 	from_status = agreement.status
 	agreement.mark_rejected(reason)
@@ -236,19 +236,19 @@ def cancel_for_order(sales_order, reason):
 
 def supersede(sales_order):
 	old = sales_order.sales_agreement
-	cancel_for_order(sales_order, _("Sales Order diubah"))
-	log_event(sales_order.name, "Order Changed", sales_order, message=_("Perjanjian baru dikirim ke customer"))
+	cancel_for_order(sales_order, _("Sales Order changed"))
+	log_event(sales_order.name, "Order Changed", sales_order, message=_("New agreement sent to the customer"))
 	return create_agreement(sales_order, replaces=old)
 
 
 def resend(sales_order, send_email=True):
 	if not sales_order.sales_agreement:
-		frappe.throw(_("Sales Order ini belum memiliki Sales Agreement."), InvalidStateError)
+		frappe.throw(_("This Sales Order has no Sales Agreement yet."), InvalidStateError)
 
 	agreement = frappe.get_doc("Sales Agreement", sales_order.sales_agreement, for_update=True)
 	if agreement.status not in ("Pending", "Viewed", "Expired"):
 		frappe.throw(
-			_("Link tidak dapat dikirim ulang karena perjanjian sudah {0}.").format(_(agreement.status)),
+			_("The link cannot be resent because the agreement is already {0}.").format(_(agreement.status)),
 			InvalidStateError,
 		)
 
@@ -265,7 +265,7 @@ def resend(sales_order, send_email=True):
 		agreement,
 		from_status=from_status,
 		to_status="Pending",
-		message=agreement.customer_email if send_email else _("Link disalin (tanpa email)"),
+		message=agreement.customer_email if send_email else _("Link copied (no email sent)"),
 	)
 	return {
 		"url": notification.signing_url(raw_token),

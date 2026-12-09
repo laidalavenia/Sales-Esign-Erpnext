@@ -32,7 +32,7 @@ class PaymentLink(Document):
 			frappe.throw(_("Status is managed by the system and cannot be changed manually."), InvalidStateError)
 		if self.status not in TRANSITIONS.get(before.status, ()):
 			frappe.throw(
-				_("Status Payment Link tidak dapat diubah dari {0} ke {1}.").format(
+				_("Payment Link status cannot change from {0} to {1}.").format(
 					_(before.status), _(self.status)
 				),
 				InvalidStateError,
@@ -45,11 +45,11 @@ class PaymentLink(Document):
 		from sales_esign.sales_esign.doctype.sales_e_sign_settings.sales_e_sign_settings import get_settings
 
 		if self.status != "Unpaid":
-			frappe.throw(_("Link pembayaran tidak aktif ({0}).").format(_(self.status)), InvalidStateError)
+			frappe.throw(_("This payment link is not active ({0}).").format(_(self.status)), InvalidStateError)
 		if self.is_link_expired():
-			frappe.throw(_("Link pembayaran sudah kedaluwarsa. Silakan hubungi sales Anda."), LinkExpiredError)
+			frappe.throw(_("This payment link has expired. Please contact your sales representative."), LinkExpiredError)
 		if cint(self.failed_attempt_count) >= cint(get_settings().max_payment_attempts):
-			frappe.throw(_("Batas percobaan pembayaran tercapai."), InvalidStateError)
+			frappe.throw(_("Maximum payment attempts reached."), InvalidStateError)
 
 	def register_attempt(self):
 		self.attempt_count = cint(self.attempt_count) + 1

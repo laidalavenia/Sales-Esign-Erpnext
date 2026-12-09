@@ -35,7 +35,7 @@ class SalesAgreement(Document):
 			frappe.throw(_("Status is managed by the system and cannot be changed manually."), InvalidStateError)
 		if self.status not in TRANSITIONS.get(before.status, ()):
 			frappe.throw(
-				_("Status Sales Agreement tidak dapat diubah dari {0} ke {1}.").format(
+				_("Sales Agreement status cannot change from {0} to {1}.").format(
 					_(before.status), _(self.status)
 				),
 				InvalidStateError,
@@ -46,13 +46,13 @@ class SalesAgreement(Document):
 
 	def assert_signable(self):
 		if self.status not in ("Pending", "Viewed"):
-			frappe.throw(_("Perjanjian ini sudah {0}.").format(_(self.status)), InvalidStateError)
+			frappe.throw(_("This agreement is already {0}.").format(_(self.status)), InvalidStateError)
 		if self.is_link_expired():
-			frappe.throw(_("Link sudah kedaluwarsa. Silakan hubungi sales Anda."), LinkExpiredError)
+			frappe.throw(_("This link has expired. Please contact your sales representative."), LinkExpiredError)
 
 		docstatus, status = frappe.db.get_value("Sales Order", self.sales_order, ["docstatus", "status"])
 		if docstatus != 1 or status in ("Closed", "Cancelled"):
-			frappe.throw(_("Pesanan ini sudah tidak aktif."), InvalidStateError)
+			frappe.throw(_("This order is no longer active."), InvalidStateError)
 
 	def mark_viewed(self):
 		self.status = "Viewed"

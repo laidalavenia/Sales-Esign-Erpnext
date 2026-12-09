@@ -15,7 +15,7 @@ def send_signing_request(agreement, raw_token):
 	"""Sent from code, not a Notification, because the raw token is never stored."""
 	frappe.sendmail(
 		recipients=[agreement.customer_email],
-		subject=_("Perjanjian Pesanan {0} Menunggu Tanda Tangan Anda").format(agreement.sales_order),
+		subject=_("Order Agreement {0} Awaits Your Signature").format(agreement.sales_order),
 		template="signing_request",
 		args={"agreement": agreement, "url": signing_url(raw_token)},
 		reference_doctype="Sales Agreement",
@@ -30,7 +30,7 @@ def send_payment_request(link, raw_token, agreement_pdf=None):
 
 	frappe.sendmail(
 		recipients=[link.customer_email],
-		subject=_("Pembayaran Pesanan {0}").format(link.sales_order),
+		subject=_("Payment for Order {0}").format(link.sales_order),
 		template="payment_request",
 		args={"link": link, "url": payment_url(raw_token)},
 		attachments=attachments,

@@ -11,9 +11,9 @@
  "event": "Value Change",
  "idx": 0,
  "is_standard": 1,
- "message": "Perjanjian **{{ doc.name }}** untuk Sales Order **{{ doc.sales_order }}** ({{ doc.customer_name }}) **ditolak** oleh customer.\n\n**Alasan:** {{ doc.rejection_reason }}\n\nSilakan hubungi customer, lalu Cancel & Amend Sales Order jika perlu mengirim perjanjian baru.\n",
+ "message": "Agreement **{{ doc.name }}** for Sales Order **{{ doc.sales_order }}** ({{ doc.customer_name }}) was **rejected** by the customer.\n\n**Reason:** {{ doc.rejection_reason }}\n\nPlease follow up with the customer, then Cancel & Amend the Sales Order if a new agreement is needed.\n",
  "message_type": "Markdown",
- "modified": "2026-12-09 16:00:00.000000",
+ "modified": "2026-12-10 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Sales Esign",
  "name": "E-Sign Agreement Rejected",
@@ -25,6 +25,6 @@
  ],
  "send_system_notification": 1,
  "send_to_all_assignees": 0,
- "subject": "Perjanjian {{ doc.name }} ditolak customer",
+ "subject": "Agreement {{ doc.name }} rejected by customer",
  "value_changed": "status"
 }

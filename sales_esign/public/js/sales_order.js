@@ -11,11 +11,11 @@ frappe.provide("sales_esign");
 
 Object.assign(sales_esign, {
 	HEADLINES: {
-		Pending: ["Menunggu tanda tangan customer", "orange"],
-		Viewed: ["Customer sudah membuka perjanjian, menunggu tanda tangan", "orange"],
-		Rejected: ["Perjanjian ditolak customer", "red"],
-		Expired: ["Link tanda tangan kedaluwarsa", "red"],
-		Cancelled: ["Perjanjian dibatalkan", "gray"],
+		Pending: ["Waiting for customer signature", "orange"],
+		Viewed: ["Customer has opened the agreement, waiting for signature", "orange"],
+		Rejected: ["Agreement rejected by customer", "red"],
+		Expired: ["Signing link expired", "red"],
+		Cancelled: ["Agreement cancelled", "gray"],
 	},
 
 	set_headline(frm) {
@@ -24,11 +24,11 @@ Object.assign(sales_esign, {
 
 		if (agreement_status === "Signed") {
 			[message, color] = {
-				"Link Sent": ["Perjanjian ditandatangani, menunggu pembayaran", "blue"],
-				Paid: ["Lunas", "green"],
-				Expired: ["Link pembayaran kedaluwarsa", "red"],
-				Cancelled: ["Link pembayaran dibatalkan", "red"],
-			}[payment_status] || ["Perjanjian ditandatangani", "blue"];
+				"Link Sent": ["Agreement signed, waiting for payment", "blue"],
+				Paid: ["Paid", "green"],
+				Expired: ["Payment link expired", "red"],
+				Cancelled: ["Payment link cancelled", "red"],
+			}[payment_status] || ["Agreement signed", "blue"];
 		}
 		if (message) frm.dashboard.set_headline_alert(__(message), color);
 	},
@@ -62,7 +62,7 @@ Object.assign(sales_esign, {
 				freeze: true,
 				callback: (r) => {
 					if (send_email) {
-						frappe.show_alert({ message: __("Link dikirim ke {0}", [r.message.sent_to]), indicator: "green" });
+						frappe.show_alert({ message: __("Link sent to {0}", [r.message.sent_to]), indicator: "green" });
 					} else {
 						frappe.utils.copy_to_clipboard(r.message.url);
 					}
@@ -73,7 +73,7 @@ Object.assign(sales_esign, {
 		if (send_email) {
 			run();
 		} else {
-			frappe.confirm(__("Link baru akan dibuat dan link lama tidak berlaku lagi. Lanjutkan?"), run);
+			frappe.confirm(__("A new link will be created and the previous link will stop working. Continue?"), run);
 		}
 	},
 });

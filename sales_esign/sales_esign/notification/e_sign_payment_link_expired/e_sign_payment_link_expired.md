@@ -1,5 +1,5 @@
-Link pembayaran **{{ doc.name }}** untuk Sales Order **{{ doc.sales_order }}** berstatus **{{ doc.status }}**.
+Payment link **{{ doc.name }}** for Sales Order **{{ doc.sales_order }}** is **{{ doc.status }}**.
 
-{% if doc.cancel_reason %}**Alasan:** {{ doc.cancel_reason }}
+{% if doc.cancel_reason %}**Reason:** {{ doc.cancel_reason }}
 
-{% endif %}Gunakan tombol **E-Sign → Resend Payment Link** di Sales Order jika customer masih ingin membayar.
+{% endif %}Use **E-Sign → Resend Payment Link** on the Sales Order if the customer still wants to pay.

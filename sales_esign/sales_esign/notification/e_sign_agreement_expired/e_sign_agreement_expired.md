@@ -1,3 +1,3 @@
-Link tanda tangan perjanjian **{{ doc.name }}** untuk Sales Order **{{ doc.sales_order }}** ({{ doc.customer_name }}) sudah **kedaluwarsa** tanpa ditandatangani.
+The signing link for agreement **{{ doc.name }}** (Sales Order **{{ doc.sales_order }}**, {{ doc.customer_name }}) has **expired** without a signature.
 
-Gunakan tombol **E-Sign → Resend Signing Link** di Sales Order untuk mengirim link baru.
+Use **E-Sign → Resend Signing Link** on the Sales Order to send a new link.

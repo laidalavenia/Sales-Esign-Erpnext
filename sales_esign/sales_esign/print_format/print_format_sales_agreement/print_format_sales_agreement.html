@@ -25,32 +25,32 @@
 </style>
 
 <div class="agr">
-  <h2>Perjanjian Pesanan</h2>
+  <h2>Order Agreement</h2>
   <div class="muted">{{ so.company }}</div>
 
   <table class="head" style="margin-top: 12px">
     <tr>
-      <td class="label">No. Perjanjian</td><td>{{ doc.name }}</td>
-      <td class="label">No. Pesanan</td><td>{{ doc.sales_order }}</td>
+      <td class="label">Agreement No.</td><td>{{ doc.name }}</td>
+      <td class="label">Order No.</td><td>{{ doc.sales_order }}</td>
     </tr>
     <tr>
-      <td class="label">Pelanggan</td><td>{{ doc.customer_name | e }}</td>
-      <td class="label">Tanggal Pesanan</td><td>{{ frappe.utils.formatdate(so.transaction_date) }}</td>
+      <td class="label">Customer</td><td>{{ doc.customer_name | e }}</td>
+      <td class="label">Order Date</td><td>{{ frappe.utils.formatdate(so.transaction_date) }}</td>
     </tr>
     <tr>
       <td class="label">Status</td>
       <td>
-        {%- if doc.status == "Signed" -%}<span class="stamp signed">DITANDATANGANI</span>
+        {%- if doc.status == "Signed" -%}<span class="stamp signed">SIGNED</span>
         {%- elif doc.status in ("Rejected", "Cancelled", "Expired") -%}<span class="stamp void">{{ doc.status | upper }}</span>
         {%- else -%}{{ doc.status }}{%- endif -%}
       </td>
-      <td class="label">Berlaku s/d</td><td>{{ frappe.utils.format_datetime(doc.expires_at) }}</td>
+      <td class="label">Valid Until</td><td>{{ frappe.utils.format_datetime(doc.expires_at) }}</td>
     </tr>
   </table>
 
   <table class="items">
     <thead>
-      <tr><th>No</th><th>Item</th><th class="num">Qty</th><th class="num">Harga</th><th class="num">Jumlah</th></tr>
+      <tr><th>No</th><th>Item</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr>
     </thead>
     <tbody>
       {%- for row in so.items %}
@@ -71,26 +71,26 @@
     <tr><td>{{ tax.description | e }}</td><td class="num">{{ money(tax.tax_amount, currency=so.currency) }}</td></tr>
     {%- endfor %}
     {%- if so.discount_amount %}
-    <tr><td>Diskon</td><td class="num">- {{ money(so.discount_amount, currency=so.currency) }}</td></tr>
+    <tr><td>Discount</td><td class="num">- {{ money(so.discount_amount, currency=so.currency) }}</td></tr>
     {%- endif %}
     <tr class="grand"><td>Grand Total</td><td class="num">{{ money(doc.grand_total, currency=doc.currency) }}</td></tr>
   </table>
 
-  <h4 style="margin-top: 18px">Syarat &amp; Ketentuan</h4>
+  <h4 style="margin-top: 18px">Terms and Conditions</h4>
   <div class="terms">{{ doc.terms }}</div>
 
   <div class="sign">
     {%- if doc.status == "Signed" and doc.signature %}
-      <img src="{{ doc.signature }}" alt="Tanda tangan">
+      <img src="{{ doc.signature }}" alt="Signature">
       <div class="line">{{ doc.signer_name | e }}</div>
-      <div class="muted">Ditandatangani {{ frappe.utils.format_datetime(doc.signed_at) }}</div>
+      <div class="muted">Signed {{ frappe.utils.format_datetime(doc.signed_at) }}</div>
       <div class="audit">IP {{ doc.signer_ip }} · Hash {{ doc.document_hash }}</div>
     {%- elif doc.status == "Rejected" %}
-      <div class="muted">Ditolak {{ frappe.utils.format_datetime(doc.rejected_at) }}: {{ doc.rejection_reason | e }}</div>
+      <div class="muted">Rejected {{ frappe.utils.format_datetime(doc.rejected_at) }}: {{ doc.rejection_reason | e }}</div>
     {%- else %}
       <div style="height: 80px"></div>
       <div class="line">{{ doc.customer_name | e }}</div>
-      <div class="muted">(Belum ditandatangani)</div>
+      <div class="muted">(Not signed yet)</div>
     {%- endif %}
   </div>
 </div>

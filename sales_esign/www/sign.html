@@ -1,6 +1,6 @@
 {% extends "templates/web.html" %}
 
-{% block title %}Perjanjian Pesanan{% endblock %}
+{% block title %}Order Agreement{% endblock %}
 
 {% block page_content %}
 <div class="esign-page my-4">
@@ -14,26 +14,26 @@
   {% if can_sign %}
   <form id="sign-form" class="border rounded p-4">
     <div class="form-group">
-      <label for="signer-name">Nama Lengkap</label>
+      <label for="signer-name">Full Name</label>
       <input id="signer-name" class="form-control" maxlength="140" required>
     </div>
     <div class="form-group">
-      <label>Tanda Tangan</label>
+      <label>Signature</label>
       <div id="signature" class="border rounded bg-white"></div>
-      <button type="button" id="clear-signature" class="btn btn-sm btn-default mt-2">Hapus</button>
+      <button type="button" id="clear-signature" class="btn btn-sm btn-default mt-2">Clear</button>
     </div>
     <div class="form-check mb-3">
       <input id="agree-terms" type="checkbox" class="form-check-input">
-      <label for="agree-terms" class="form-check-label">Saya telah membaca dan menyetujui syarat &amp; ketentuan</label>
+      <label for="agree-terms" class="form-check-label">I have read and agree to the terms and conditions</label>
     </div>
     <div class="d-flex justify-content-between">
-      <button type="button" id="btn-reject" class="btn btn-default">Tolak</button>
-      <button type="submit" id="btn-sign" class="btn btn-primary">Tanda Tangani</button>
+      <button type="button" id="btn-reject" class="btn btn-default">Reject</button>
+      <button type="submit" id="btn-sign" class="btn btn-primary">Sign</button>
     </div>
   </form>
   {% endif %}
 
-  <button type="button" class="btn btn-default mt-3 no-print" onclick="window.print()">Cetak / Simpan PDF</button>
+  <button type="button" class="btn btn-default mt-3 no-print" onclick="window.print()">Print / Save as PDF</button>
 {% endif %}
 </div>
 
@@ -60,11 +60,11 @@ frappe.ready(() => {
   $("#sign-form").on("submit", (e) => {
     e.preventDefault();
     if (!$pad.jSignature("getData", "native").length) {
-      frappe.msgprint("Tanda tangan wajib diisi.");
+      frappe.msgprint("Signature is required.");
       return;
     }
     if (!$("#agree-terms").is(":checked")) {
-      frappe.msgprint("Anda harus menyetujui syarat & ketentuan.");
+      frappe.msgprint("You must agree to the terms and conditions.");
       return;
     }
     const [mime, data] = $pad.jSignature("getData", "image");   // ["image/png;base64", "..."]
@@ -83,7 +83,7 @@ frappe.ready(() => {
   });
 
   $("#btn-reject").on("click", () => {
-    const reason = window.prompt("Alasan penolakan:");
+    const reason = window.prompt("Reason for rejection:");
     if (!reason) return;
     frappe.call({
       method: "sales_esign.api.public.reject_agreement",

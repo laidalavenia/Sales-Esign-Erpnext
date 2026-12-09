@@ -35,7 +35,7 @@ def timeout_pending_attempts():
 
 		def timeout(attempt):
 			link = frappe.get_doc("Payment Link", attempt.payment_link, for_update=True)
-			payment_service.fail(attempt, link, _("Timeout: tidak ada respons dari gateway"))
+			payment_service.fail(attempt, link, _("Timeout: no response from the gateway"))
 
 		run_safely(timeout, "Payment Attempt", name)
 

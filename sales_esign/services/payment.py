@@ -24,14 +24,14 @@ def get_outstanding_amount(sales_order):
 
 def create_payment_link(agreement):
 	if agreement.status != "Signed":
-		frappe.throw(_("Agreement belum ditandatangani."), InvalidStateError)
+		frappe.throw(_("The agreement has not been signed."), InvalidStateError)
 	if frappe.db.exists("Payment Link", {"sales_order": agreement.sales_order, "status": "Unpaid"}):
-		frappe.throw(_("Sales Order ini sudah memiliki link pembayaran aktif."), InvalidStateError)
+		frappe.throw(_("This Sales Order already has an active payment link."), InvalidStateError)
 
 	sales_order = frappe.get_doc("Sales Order", agreement.sales_order)
 	amount = get_outstanding_amount(sales_order)
 	if amount <= 0:
-		frappe.throw(_("Tidak ada tagihan yang harus dibayar."), InvalidStateError)
+		frappe.throw(_("There is no outstanding amount to pay."), InvalidStateError)
 
 	raw_token = generate_token()
 	link = frappe.get_doc(
@@ -59,7 +59,7 @@ def create_payment_link(agreement):
 def get_link_by_token(token, for_update=False):
 	name = frappe.db.get_value("Payment Link", {"token_hash": hash_token(token)}, "name") if token else None
 	if not name:
-		frappe.throw(_("Link tidak valid."), InvalidTokenError)
+		frappe.throw(_("Invalid link."), InvalidTokenError)
 	return frappe.get_doc("Payment Link", name, for_update=for_update)
 
 
@@ -76,7 +76,7 @@ def load_for_page(token):
 	try:
 		link = get_link_by_token(token)
 	except InvalidTokenError:
-		out.error = _("Link tidak valid.")
+		out.error = _("Invalid link.")
 		return out
 
 	if link.status == "Unpaid" and link.is_link_expired() and not get_pending_attempt(link.name):
@@ -94,11 +94,11 @@ def load_for_page(token):
 	out.last_attempt = last[0] if last else None
 
 	if link.status == "Paid":
-		out.notice = _("Pembayaran sudah diterima. Terima kasih!")
+		out.notice = _("Payment received. Thank you!")
 	elif link.status == "Expired":
-		out.error = _("Link pembayaran sudah kedaluwarsa. Silakan hubungi sales Anda.")
+		out.error = _("This payment link has expired. Please contact your sales representative.")
 	elif link.status == "Cancelled":
-		out.error = _("Link pembayaran sudah tidak berlaku. Silakan hubungi sales Anda.")
+		out.error = _("This payment link is no longer valid. Please contact your sales representative.")
 	else:
 		out.can_pay = True
 	return out
@@ -112,10 +112,10 @@ def initiate(token):
 
 	so_docstatus, so_status = frappe.db.get_value("Sales Order", link.sales_order, ["docstatus", "status"])
 	if so_docstatus != 1 or so_status in ("Closed", "Cancelled", "On Hold"):
-		frappe.throw(_("Pesanan ini sudah tidak aktif."), InvalidStateError)
+		frappe.throw(_("This order is no longer active."), InvalidStateError)
 	agreement = frappe.get_doc("Sales Agreement", link.sales_agreement)
 	if agreement.status != "Signed":
-		frappe.throw(_("Perjanjian pesanan ini sudah tidak berlaku."), InvalidStateError)
+		frappe.throw(_("The agreement for this order is no longer valid."), InvalidStateError)
 	assert_order_unchanged(agreement)
 
 	gateway = get_gateway(link.gateway)
@@ -162,12 +162,12 @@ def initiate(token):
 
 def handle_webhook(raw_body: bytes, signature: str):
 	if not get_gateway(get_settings().payment_gateway).verify_webhook(raw_body, signature):
-		frappe.throw(_("Signature webhook tidak valid."), InvalidSignatureError)
+		frappe.throw(_("Invalid webhook signature."), InvalidSignatureError)
 
 	try:
 		payload = frappe._dict(json.loads(raw_body))
 	except ValueError:
-		frappe.throw(_("Payload webhook tidak valid."))
+		frappe.throw(_("Invalid webhook payload."))
 
 	return process_webhook(payload)
 
@@ -175,7 +175,7 @@ def handle_webhook(raw_body: bytes, signature: str):
 def process_webhook(payload):
 	name = frappe.db.get_value("Payment Attempt", {"gateway_reference": payload.get("gateway_reference")}, "name")
 	if not name:
-		frappe.throw(_("Gateway reference tidak dikenal."), frappe.DoesNotExistError)
+		frappe.throw(_("Unknown gateway reference."), frappe.DoesNotExistError)
 
 	attempt = frappe.get_doc("Payment Attempt", name, for_update=True)
 	if attempt.status != "Pending":
@@ -185,12 +185,12 @@ def process_webhook(payload):
 	attempt.record_webhook(payload, getattr(frappe.local, "request_ip", None))
 
 	if payload.get("status") != "success":
-		fail(attempt, link, payload.get("failure_reason") or _("Pembayaran gagal"), payload)
+		fail(attempt, link, payload.get("failure_reason") or _("Payment failed"), payload)
 		return {"result": "processed", "status": "Failed"}
 
 	# Money was taken but the link is no longer active (e.g. order cancelled mid-payment): needs a manual refund
 	if link.status != "Unpaid":
-		fail(attempt, link, _("Link pembayaran sudah {0}, perlu refund manual").format(link.status), payload)
+		fail(attempt, link, _("Payment link is already {0}; a manual refund is required").format(link.status), payload)
 		return {"result": "processed", "status": "Failed"}
 	if flt(payload.get("amount")) != flt(link.amount) or (payload.get("currency") or link.currency) != link.currency:
 		fail(attempt, link, _("Amount mismatch"), payload)
@@ -225,7 +225,7 @@ def fail(attempt, link, reason, payload=None):
 
 	link.register_failure()
 	if cint(link.failed_attempt_count) >= cint(get_settings().max_payment_attempts):
-		cancel_link(link, _("Batas percobaan pembayaran tercapai"))
+		cancel_link(link, _("Maximum payment attempts reached"))
 
 
 def create_payment_entry(link, attempt, paid_at):
@@ -234,7 +234,7 @@ def create_payment_entry(link, attempt, paid_at):
 
 	settings = get_settings()
 	if not settings.mode_of_payment:
-		frappe.throw(_("Mode of Payment belum diatur di Sales E-Sign Settings."))
+		frappe.throw(_("Mode of Payment is not set in Sales E-Sign Settings."))
 
 	company = frappe.db.get_value("Sales Order", link.sales_order, "company")
 	bank_account = get_bank_cash_account(settings.mode_of_payment, company)["account"]
@@ -254,7 +254,7 @@ def create_payment_entry(link, attempt, paid_at):
 		pe.mode_of_payment = settings.mode_of_payment
 		pe.reference_no = attempt.gateway_reference
 		pe.reference_date = getdate(paid_at)
-		pe.remarks = _("Pembayaran online {0} untuk {1} ({2})").format(
+		pe.remarks = _("Online payment {0} for {1} ({2})").format(
 			attempt.gateway_reference, link.sales_order, link.name
 		)
 		pe.flags.ignore_permissions = True
@@ -294,9 +294,9 @@ def cancel_for_order(sales_order, reason):
 
 def resend(sales_order, send_email=True):
 	if sales_order.payment_status == "Paid":
-		frappe.throw(_("Pesanan sudah dibayar."), InvalidStateError)
+		frappe.throw(_("This order has already been paid."), InvalidStateError)
 	if sales_order.agreement_status != "Signed":
-		frappe.throw(_("Perjanjian belum ditandatangani."), InvalidStateError)
+		frappe.throw(_("The agreement has not been signed."), InvalidStateError)
 
 	agreement = frappe.get_doc("Sales Agreement", sales_order.sales_agreement)
 	link = (
@@ -318,7 +318,7 @@ def resend(sales_order, send_email=True):
 		sales_order.name,
 		"Payment Link Resent",
 		link,
-		message=link.customer_email if send_email else _("Link disalin (tanpa email)"),
+		message=link.customer_email if send_email else _("Link copied (no email sent)"),
 	)
 	return {
 		"url": notification.payment_url(raw_token),
@@ -333,7 +333,7 @@ def on_payment_entry_cancel(payment_entry):
 		return
 
 	link = frappe.get_doc("Payment Link", name, for_update=True)
-	link.mark_cancelled(_("Payment Entry {0} dibatalkan").format(payment_entry.name))
+	link.mark_cancelled(_("Payment Entry {0} cancelled").format(payment_entry.name))
 	set_order_status(link.sales_order, payment_status="Cancelled")
 	log_event(
 		link.sales_order,
@@ -341,5 +341,5 @@ def on_payment_entry_cancel(payment_entry):
 		payment_entry,
 		from_status="Paid",
 		to_status="Cancelled",
-		message=_("Payment Link {0} dibatalkan").format(link.name),
+		message=_("Payment Link {0} cancelled").format(link.name),
 	)

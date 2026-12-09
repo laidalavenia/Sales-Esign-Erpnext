@@ -18,9 +18,9 @@ def before_submit(doc, method=None):
 
 def validate_esign_requirements(doc):
 	if not agreement_service.get_customer_email(doc):
-		frappe.throw(_("Customer tidak memiliki email. Tambahkan email agar link tanda tangan dapat dikirim."))
+		frappe.throw(_("The customer has no email address. Add one so the signing link can be sent."))
 	if flt(doc.grand_total) <= 0:
-		frappe.throw(_("Total pesanan harus lebih dari 0."))
+		frappe.throw(_("The order total must be greater than 0."))
 
 
 def on_submit(doc, method=None):
@@ -36,7 +36,7 @@ def order_changed(doc):
 
 def before_update_after_submit(doc, method=None):
 	if doc.payment_status == "Paid" and order_changed(doc):
-		frappe.throw(_("Pesanan sudah dibayar dan tidak dapat diubah."))
+		frappe.throw(_("This order has been paid and can no longer be changed."))
 
 
 def on_update_after_submit(doc, method=None):
@@ -46,8 +46,8 @@ def on_update_after_submit(doc, method=None):
 
 def before_cancel(doc, method=None):
 	if doc.payment_status == "Paid":
-		frappe.throw(_("Pesanan sudah dibayar. Batalkan Payment Entry terlebih dahulu."))
+		frappe.throw(_("This order has been paid. Cancel the Payment Entry first."))
 
 
 def on_cancel(doc, method=None):
-	agreement_service.cancel_for_order(doc, _("Sales Order dibatalkan"))
+	agreement_service.cancel_for_order(doc, _("Sales Order cancelled"))

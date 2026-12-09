@@ -14,11 +14,11 @@ WORKFLOW_STATES = {
 WORKFLOW_ACTIONS = ("Submit for Approval", "Approve", "Reject", "Revise", "Cancel")
 
 DEFAULT_TERMS = """<ol>
-<li>Pelanggan menyetujui pembelian barang sesuai rincian pesanan di atas.</li>
-<li>Harga sudah termasuk pajak sesuai rincian.</li>
-<li>Pembayaran dilakukan melalui link pembayaran yang dikirim setelah perjanjian ditandatangani.</li>
-<li>Pesanan diproses setelah pembayaran diterima.</li>
-<li>Perubahan pesanan setelah ditandatangani memerlukan penandatanganan ulang.</li>
+<li>The customer agrees to purchase the goods as detailed in the order above.</li>
+<li>Prices include taxes as itemised.</li>
+<li>Payment is made through the payment link sent after the agreement is signed.</li>
+<li>The order is processed once payment is received.</li>
+<li>Any change to the order after signing requires a new signature.</li>
 </ol>"""
 
 

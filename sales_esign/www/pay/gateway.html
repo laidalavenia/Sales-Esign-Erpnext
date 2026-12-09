@@ -5,24 +5,24 @@
 {% block page_content %}
 <div class="my-4" style="max-width: 480px; margin: 0 auto">
   <div class="alert alert-secondary text-center"><strong>SIMULATED PAYMENT GATEWAY</strong><br>
-    <small>Halaman ini meniru halaman bayar payment gateway untuk keperluan demo.</small></div>
+    <small>This page imitates a payment gateway checkout page for demo purposes.</small></div>
 
   {% if not attempt %}
-    <div class="alert alert-warning">Transaksi tidak ditemukan.</div>
+    <div class="alert alert-warning">Transaction not found.</div>
   {% else %}
     <table class="table">
       <tr><td class="text-muted">Reference</td><td><code>{{ attempt.gateway_reference }}</code></td></tr>
-      <tr><td class="text-muted">Jumlah</td><td><strong>{{ frappe.utils.fmt_money(attempt.amount, currency=currency) }}</strong></td></tr>
+      <tr><td class="text-muted">Amount</td><td><strong>{{ frappe.utils.fmt_money(attempt.amount, currency=currency) }}</strong></td></tr>
       <tr><td class="text-muted">Status</td><td>{{ attempt.status }}</td></tr>
     </table>
 
     {% if attempt.status == "Pending" %}
-    <button class="btn btn-success btn-block btn-simulate" data-result="success">Simulasikan Pembayaran Berhasil</button>
-    <button class="btn btn-danger btn-block btn-simulate" data-result="failed">Simulasikan Pembayaran Gagal</button>
+    <button class="btn btn-success btn-block btn-simulate" data-result="success">Simulate Successful Payment</button>
+    <button class="btn btn-danger btn-block btn-simulate" data-result="failed">Simulate Failed Payment</button>
     {% endif %}
   {% endif %}
 
-  <a class="btn btn-default btn-block mt-3" href="{{ return_url }}">Kembali ke Halaman Pembayaran</a>
+  <a class="btn btn-default btn-block mt-3" href="{{ return_url }}">Back to Payment Page</a>
 </div>
 {% endblock %}
 

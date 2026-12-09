@@ -1,12 +1,12 @@
-Yth. Pelanggan,
+Dear Customer,
 
-Pembayaran Anda telah kami terima.
+We have received your payment.
 
 | | |
 |---|---|
-| No. Pesanan | {{ doc.sales_order }} |
-| Jumlah | {{ frappe.utils.fmt_money(doc.amount, currency=doc.currency) }} |
-| Tanggal | {{ frappe.utils.format_datetime(doc.paid_at) }} |
-| No. Pembayaran | {{ doc.payment_entry }} |
+| Order No. | {{ doc.sales_order }} |
+| Amount | {{ frappe.utils.fmt_money(doc.amount, currency=doc.currency) }} |
+| Date | {{ frappe.utils.format_datetime(doc.paid_at) }} |
+| Payment No. | {{ doc.payment_entry }} |
 
-Terima kasih atas pesanan Anda.
+Thank you for your order.

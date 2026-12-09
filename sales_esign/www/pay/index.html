@@ -1,38 +1,38 @@
 {% extends "templates/web.html" %}
 
-{% block title %}Pembayaran Pesanan{% endblock %}
+{% block title %}Order Payment{% endblock %}
 
 {% block page_content %}
 <div class="esign-page my-4" style="max-width: 560px; margin: 0 auto">
 {% if not link %}
   <div class="alert alert-warning">{{ error }}</div>
 {% else %}
-  <h3>Pembayaran Pesanan</h3>
+  <h3>Order Payment</h3>
 
   {% if error %}<div class="alert alert-warning">{{ error }}</div>{% endif %}
   {% if notice %}<div class="alert alert-success">{{ notice }}</div>{% endif %}
 
   <table class="table">
-    <tr><td class="text-muted">No. Pesanan</td><td>{{ sales_order.name }}</td></tr>
-    <tr><td class="text-muted">Pelanggan</td><td>{{ sales_order.customer_name }}</td></tr>
-    <tr><td class="text-muted">Tanggal Pesanan</td><td>{{ frappe.utils.formatdate(sales_order.transaction_date) }}</td></tr>
-    <tr><td class="text-muted">Total Tagihan</td><td><strong>{{ frappe.utils.fmt_money(link.amount, currency=link.currency) }}</strong></td></tr>
+    <tr><td class="text-muted">Order No.</td><td>{{ sales_order.name }}</td></tr>
+    <tr><td class="text-muted">Customer</td><td>{{ sales_order.customer_name }}</td></tr>
+    <tr><td class="text-muted">Order Date</td><td>{{ frappe.utils.formatdate(sales_order.transaction_date) }}</td></tr>
+    <tr><td class="text-muted">Amount Due</td><td><strong>{{ frappe.utils.fmt_money(link.amount, currency=link.currency) }}</strong></td></tr>
     <tr><td class="text-muted">Status</td><td>{{ link.status }}</td></tr>
     {% if link.status == "Unpaid" %}
-    <tr><td class="text-muted">Berlaku s/d</td><td>{{ frappe.utils.format_datetime(link.expires_at) }}</td></tr>
-    <tr><td class="text-muted">Sisa Percobaan</td><td>{{ attempts_left }}</td></tr>
+    <tr><td class="text-muted">Valid Until</td><td>{{ frappe.utils.format_datetime(link.expires_at) }}</td></tr>
+    <tr><td class="text-muted">Attempts Left</td><td>{{ attempts_left }}</td></tr>
     {% endif %}
   </table>
 
   {% if last_attempt and last_attempt.status == "Failed" and link.status == "Unpaid" %}
-  <div class="alert alert-danger">Pembayaran terakhir gagal: {{ last_attempt.failure_reason }}. Silakan coba lagi.</div>
+  <div class="alert alert-danger">The last payment failed: {{ last_attempt.failure_reason }}. Please try again.</div>
   {% endif %}
   {% if last_attempt and last_attempt.status == "Pending" %}
-  <div class="alert alert-info">Pembayaran sebelumnya masih diproses. Klik Bayar Sekarang untuk melanjutkan.</div>
+  <div class="alert alert-info">A previous payment is still in progress. Click Pay Now to continue.</div>
   {% endif %}
 
   {% if can_pay %}
-  <button id="btn-pay" class="btn btn-primary btn-lg btn-block">Bayar Sekarang</button>
+  <button id="btn-pay" class="btn btn-primary btn-lg btn-block">Pay Now</button>
   {% endif %}
 {% endif %}
 </div>

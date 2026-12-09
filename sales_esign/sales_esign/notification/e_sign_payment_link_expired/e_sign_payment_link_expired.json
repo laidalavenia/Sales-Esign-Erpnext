@@ -11,9 +11,9 @@
  "event": "Value Change",
  "idx": 0,
  "is_standard": 1,
- "message": "Link pembayaran **{{ doc.name }}** untuk Sales Order **{{ doc.sales_order }}** berstatus **{{ doc.status }}**.\n\n{% if doc.cancel_reason %}**Alasan:** {{ doc.cancel_reason }}\n\n{% endif %}Gunakan tombol **E-Sign → Resend Payment Link** di Sales Order jika customer masih ingin membayar.\n",
+ "message": "Payment link **{{ doc.name }}** for Sales Order **{{ doc.sales_order }}** is **{{ doc.status }}**.\n\n{% if doc.cancel_reason %}**Reason:** {{ doc.cancel_reason }}\n\n{% endif %}Use **E-Sign → Resend Payment Link** on the Sales Order if the customer still wants to pay.\n",
  "message_type": "Markdown",
- "modified": "2026-12-09 16:00:00.000000",
+ "modified": "2026-12-10 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Sales Esign",
  "name": "E-Sign Payment Link Expired",
@@ -25,6 +25,6 @@
  ],
  "send_system_notification": 1,
  "send_to_all_assignees": 0,
- "subject": "Link pembayaran {{ doc.name }} {{ doc.status }}",
+ "subject": "Payment link {{ doc.name }} is {{ doc.status }}",
  "value_changed": "status"
 }

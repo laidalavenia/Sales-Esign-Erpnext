@@ -11,9 +11,9 @@
  "event": "Value Change",
  "idx": 0,
  "is_standard": 1,
- "message": "Link tanda tangan perjanjian **{{ doc.name }}** untuk Sales Order **{{ doc.sales_order }}** ({{ doc.customer_name }}) sudah **kedaluwarsa** tanpa ditandatangani.\n\nGunakan tombol **E-Sign → Resend Signing Link** di Sales Order untuk mengirim link baru.\n",
+ "message": "The signing link for agreement **{{ doc.name }}** (Sales Order **{{ doc.sales_order }}**, {{ doc.customer_name }}) has **expired** without a signature.\n\nUse **E-Sign → Resend Signing Link** on the Sales Order to send a new link.\n",
  "message_type": "Markdown",
- "modified": "2026-12-09 16:00:00.000000",
+ "modified": "2026-12-10 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Sales Esign",
  "name": "E-Sign Agreement Expired",
@@ -25,6 +25,6 @@
  ],
  "send_system_notification": 1,
  "send_to_all_assignees": 0,
- "subject": "Link tanda tangan {{ doc.name }} kedaluwarsa",
+ "subject": "Signing link for {{ doc.name }} has expired",
  "value_changed": "status"
 }
