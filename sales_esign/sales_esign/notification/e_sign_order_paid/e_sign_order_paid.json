@@ -1,0 +1,30 @@
+{
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.status == \"Paid\"",
+ "creation": "2026-12-09 16:00:00.000000",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Payment Link",
+ "enabled": 1,
+ "event": "Value Change",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "Pembayaran untuk Sales Order **{{ doc.sales_order }}** sebesar **{{ frappe.utils.fmt_money(doc.amount, currency=doc.currency) }}** sudah diterima.\n\nPayment Entry: **{{ doc.payment_entry }}**. Pesanan siap diproses.\n",
+ "message_type": "Markdown",
+ "modified": "2026-12-09 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sales Esign",
+ "name": "E-Sign Order Paid",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "email_by_document_field": "sales_person"
+  }
+ ],
+ "send_system_notification": 1,
+ "send_to_all_assignees": 0,
+ "subject": "Sales Order {{ doc.sales_order }} sudah dibayar",
+ "value_changed": "status"
+}
