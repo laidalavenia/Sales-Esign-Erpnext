@@ -29,7 +29,7 @@ A Sales Representative creates a Sales Order, a Sales Manager approves it, and t
 13. [Troubleshooting](#troubleshooting)
 14. [Contributing](#contributing)
 
-Technical details (hooks, services, fixtures, design decisions) are in [docs/TECHNICAL.md](docs/TECHNICAL.md).
+**Full documentation:** [docs/TECHNICAL.md](docs/TECHNICAL.md) covers the business requirements and their interpretation, the proposed workflow and statuses, the **database structure and entity relationships** (ERD and field-level tables), validations and exception handling, potential issues and how they are handled, technical approach and design decisions, assumptions and future improvements.
 
 ---
 
