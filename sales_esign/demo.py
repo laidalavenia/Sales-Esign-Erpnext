@@ -7,7 +7,7 @@ Safe to re-run: existing records are left untouched.
 
 import frappe
 
-PASSWORD = "Test@12345"
+PASSWORD = "Demo@12345"
 
 USERS = [
 	{"email": "rina.sales@example.com", "first_name": "Rina", "last_name": "", "roles": ["Sales User"]},
