@@ -84,6 +84,7 @@ app_license = "mit"
 
 # before_install = "sales_esign.install.before_install"
 # after_install = "sales_esign.install.after_install"
+after_install = "sales_esign.install.after_install"
 
 # Uninstallation
 # ------------
