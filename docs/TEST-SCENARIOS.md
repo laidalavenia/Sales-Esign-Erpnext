@@ -22,13 +22,13 @@
 
 ## 1. Aktor & Akun
 
-| Kode | Aktor | Akun / Cara akses | Role |
-|---|---|---|---|
-| **ADM** | Administrator | `Administrator` | System Manager |
-| **SR** | Sales Rep | `rina.sales@example.com` / `Test@12345` | Sales User |
-| **SM** | Sales Manager | `dedi.manager@example.com` / `Test@12345` | Sales Manager, Sales User |
-| **ACC** | Accounting | `sari.finance@example.com` / `Test@12345` | Accounts User, Accounts Manager |
-| **CUST** | Customer (tidak login) | Browser **Incognito / Private Window** | Guest |
+| Kode | Aktor | Nama | Akun / Cara akses | Role |
+|---|---|---|---|---|
+| **ADM** | Administrator | Administrator | `Administrator` | System Manager |
+| **SR** | Sales Rep | **Rina** | `rina.sales@example.com` / `Test@12345` | Sales User |
+| **SM** | Sales Manager | **Dedi Manager** | `dedi.manager@example.com` / `Test@12345` | Sales Manager, Sales User |
+| **ACC** | Accounting | **Sari Finance** | `sari.finance@example.com` / `Test@12345` | Accounts User, Accounts Manager |
+| **CUST** | Customer (tidak login) | **Andi Wijaya** (PT Graha Sehat Sentosa) | Browser **Incognito / Private Window** | Guest |
 
 > Customer selalu diuji di **jendela Incognito** agar benar-benar sebagai Guest (tidak memakai sesi login Desk).
 
@@ -210,7 +210,7 @@ Lewati bagian ini jika cukup memeriksa **Email Queue**. Jika ingin email benar-b
 
 Bagian ini **bukan** dikerjakan sekarang, tetapi resep yang dipakai berulang oleh test case yang menyebut "**buat SO standar**".
 
-**Aktor:** SR — login sebagai `rina.sales@example.com` (agar Rina menjadi pemilik SO dan penerima notifikasi).
+**Aktor:** SR (Rina) — login sebagai `rina.sales@example.com` (agar Rina menjadi pemilik SO dan penerima notifikasi).
 
 | Step | Lokasi | Field / Action | Isi |
 |---|---|---|---|
@@ -236,28 +236,28 @@ Bagian ini **bukan** dikerjakan sekarang, tetapi resep yang dipakai berulang ole
 
 | ID | Skenario | Aktor | Prioritas |
 |---|---|---|---|
-| TC-01 | SO disetujui (workflow) → Sales Agreement dibuat & link tanda tangan dikirim | SR, SM | High |
-| TC-02 | Submit for Approval ditolak jika customer tidak punya email | SR | High |
-| TC-03 | Customer membuka link tanda tangan → status Viewed | CUST | High |
-| TC-04 | Validasi form tanda tangan | CUST | Medium |
-| TC-05 | Customer menandatangani → Signed, PDF, Payment Link dibuat | CUST | High |
-| TC-06 | Print Format Sales Agreement di Desk | SR | Medium |
-| TC-07 | Pembayaran gagal → bisa dicoba ulang | CUST | High |
-| TC-08 | Pembayaran berhasil → Payment Entry otomatis | CUST, ACC | High |
-| TC-09 | Link pembayaran setelah lunas / gateway diklik ulang (idempotent) | CUST | High |
-| TC-10 | Customer menolak perjanjian | CUST, SR | High |
-| TC-11 | Update Items setelah ditandatangani (belum bayar) → agreement baru | SM, CUST | High |
-| TC-12 | Update Items / Cancel SO setelah lunas → ditolak | SM | High |
-| TC-13 | Cancel Payment Entry → status kembali & Resend Payment Link | ACC, SR | Medium |
-| TC-14 | Cancel SO sebelum bayar → agreement & link dibatalkan | SR, CUST | High |
-| TC-15 | Resend / Copy Signing Link → link lama tidak berlaku | SR, CUST | Medium |
-| TC-16 | Link tanda tangan kedaluwarsa (scheduler) | ADM, SR | Medium |
-| TC-17 | Batas maksimal percobaan bayar | CUST, SR | Medium |
-| TC-18 | Link / token tidak valid | CUST | Medium |
-| TC-19 | Hak akses (permission) | SR, Guest | High |
-| TC-20 | Keamanan webhook (HMAC) | ADM | High |
-| TC-21 | Workspace & Number Card | SM | Low |
-| TC-22 | Approval workflow: Reject, Revise, self-approval | SR, SM | High |
+| TC-01 | SO disetujui (workflow) → Sales Agreement dibuat & link tanda tangan dikirim | SR (Rina), SM (Dedi) | High |
+| TC-02 | Submit for Approval ditolak jika customer tidak punya email | SR (Rina) | High |
+| TC-03 | Customer membuka link tanda tangan → status Viewed | CUST (Andi) | High |
+| TC-04 | Validasi form tanda tangan | CUST (Andi) | Medium |
+| TC-05 | Customer menandatangani → Signed, PDF, Payment Link dibuat | CUST (Andi) | High |
+| TC-06 | Print Format Sales Agreement di Desk | SR (Rina) | Medium |
+| TC-07 | Pembayaran gagal → bisa dicoba ulang | CUST (Andi) | High |
+| TC-08 | Pembayaran berhasil → Payment Entry otomatis | CUST (Andi), ACC (Sari) | High |
+| TC-09 | Link pembayaran setelah lunas / gateway diklik ulang (idempotent) | CUST (Andi) | High |
+| TC-10 | Customer menolak perjanjian | CUST (Andi), SR (Rina) | High |
+| TC-11 | Update Items setelah ditandatangani (belum bayar) → agreement baru | SM (Dedi), CUST (Andi) | High |
+| TC-12 | Update Items / Cancel SO setelah lunas → ditolak | SM (Dedi) | High |
+| TC-13 | Cancel Payment Entry → status kembali & Resend Payment Link | ACC (Sari), SR (Rina) | Medium |
+| TC-14 | Cancel SO sebelum bayar → agreement & link dibatalkan | SR (Rina), CUST (Andi) | High |
+| TC-15 | Resend / Copy Signing Link → link lama tidak berlaku | SR (Rina), CUST (Andi) | Medium |
+| TC-16 | Link tanda tangan kedaluwarsa (scheduler) | ADM (Administrator), SR (Rina) | Medium |
+| TC-17 | Batas maksimal percobaan bayar | CUST (Andi), SR (Rina) | Medium |
+| TC-18 | Link / token tidak valid | CUST (Andi) | Medium |
+| TC-19 | Hak akses (permission) | SR (Rina), Guest | High |
+| TC-20 | Keamanan webhook (HMAC) | ADM (Administrator) | High |
+| TC-21 | Workspace & Number Card | SM (Dedi) | Low |
+| TC-22 | Approval workflow: Reject, Revise, self-approval | SR (Rina), SM (Dedi) | High |
 
 ---
 
@@ -269,20 +269,20 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 ### TC-01 — SO disetujui (workflow) → Sales Agreement dibuat & link tanda tangan dikirim
 
-**Pre-condition:** PRE-01 s/d PRE-04 selesai. Login sebagai **SR** (`rina.sales@example.com`).
+**Pre-condition:** PRE-01 s/d PRE-04 selesai. Login sebagai **SR (Rina)** (`rina.sales@example.com`).
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SR | `/app/sales-order/new` → isi SO standar → **Save** | PRE-05 | SO tersimpan Draft, mis. `SAL-ORD-2026-00001`. Tab **Terms** → section **E-Signature & Payment** menampilkan Agreement Status `Not Sent`, Payment Status `Not Applicable` | | |
-| 2 | SR | Klik **Actions → Submit for Approval** | — | Workflow State `Pending Approval`; SO masih Draft (belum submit); belum ada Sales Agreement | | |
-| 2a | SR | Coba buka menu **Actions** lagi | — | Tidak ada aksi **Approve** untuk Rina (hanya Sales Manager) | | |
-| 2b | SM | Login **SM** (`dedi.manager@example.com`) → buka SO → **Actions → Approve** → konfirmasi | — | Workflow State `Approved`; SO **Submitted** (status *To Deliver and Bill*) tanpa error | | |
-| 3 | SR | Reload SO, buka tab **Terms** → section **E-Signature & Payment** | — | Agreement Status = `Pending`; Sales Agreement = `AGR-2026-00001`; Payment Status = `Not Applicable`; headline oranye **"Waiting for customer signature"** *(artinya: Menunggu tanda tangan customer)* | | |
-| 4 | SR | Klik link `AGR-2026-00001` | — | Sales Agreement: Status `Pending`, Customer `PT Graha Sehat Sentosa`, Customer Email `<email customer>`, Sales Person `rina.sales@example.com`, Grand Total `Rp 9.350.000`, Expires At = submit + 72 jam, Document Hash terisi (64 karakter), Terms terisi, Sent At terisi. Section Signature **tidak tampil** | | |
-| 5 | SR | Di SO klik **E-Sign → View Activity Log** | — | Order Activity Log berisi `Agreement Created` (to_status Pending) dan `Signing Link Sent` (message = email customer) | | |
-| 6 | SR | Lihat timeline (bawah form SO) | — | Ada comment info `Agreement Created — Sales Agreement AGR-2026-00001` dan `Signing Link Sent …` | | |
-| 7 | ADM | `/app/email-queue` | — | Ada email ke `<email customer>`, subject **"Order Agreement SAL-ORD-2026-00001 Awaits Your Signature"** *(artinya: Perjanjian Pesanan SAL-ORD-2026-00001 Menunggu Tanda Tangan Anda)*, reference `Sales Agreement AGR-2026-00001` | | |
-| 8 | SR | Cek list `/app/sales-order` | — | Kolom **Agreement Status** & **Payment Status** tampil; filter Agreement Status tersedia di bar atas | | |
+| 1 | SR (Rina) | `/app/sales-order/new` → isi SO standar → **Save** | PRE-05 | SO tersimpan Draft, mis. `SAL-ORD-2026-00001`. Tab **Terms** → section **E-Signature & Payment** menampilkan Agreement Status `Not Sent`, Payment Status `Not Applicable` | | |
+| 2 | SR (Rina) | Klik **Actions → Submit for Approval** | — | Workflow State `Pending Approval`; SO masih Draft (belum submit); belum ada Sales Agreement | | |
+| 2a | SR (Rina) | Coba buka menu **Actions** lagi | — | Tidak ada aksi **Approve** untuk Rina (hanya Sales Manager) | | |
+| 2b | SM (Dedi) | Login **SM (Dedi)** (`dedi.manager@example.com`) → buka SO → **Actions → Approve** → konfirmasi | — | Workflow State `Approved`; SO **Submitted** (status *To Deliver and Bill*) tanpa error | | |
+| 3 | SR (Rina) | Reload SO, buka tab **Terms** → section **E-Signature & Payment** | — | Agreement Status = `Pending`; Sales Agreement = `AGR-2026-00001`; Payment Status = `Not Applicable`; headline oranye **"Waiting for customer signature"** *(artinya: Menunggu tanda tangan customer)* | | |
+| 4 | SR (Rina) | Klik link `AGR-2026-00001` | — | Sales Agreement: Status `Pending`, Customer `PT Graha Sehat Sentosa`, Customer Email `<email customer>`, Sales Person `rina.sales@example.com`, Grand Total `Rp 9.350.000`, Expires At = submit + 72 jam, Document Hash terisi (64 karakter), Terms terisi, Sent At terisi. Section Signature **tidak tampil** | | |
+| 5 | SR (Rina) | Di SO klik **E-Sign → View Activity Log** | — | Order Activity Log berisi `Agreement Created` (to_status Pending) dan `Signing Link Sent` (message = email customer) | | |
+| 6 | SR (Rina) | Lihat timeline (bawah form SO) | — | Ada comment info `Agreement Created — Sales Agreement AGR-2026-00001` dan `Signing Link Sent …` | | |
+| 7 | ADM (Administrator) | `/app/email-queue` | — | Ada email ke `<email customer>`, subject **"Order Agreement SAL-ORD-2026-00001 Awaits Your Signature"** *(artinya: Perjanjian Pesanan SAL-ORD-2026-00001 Menunggu Tanda Tangan Anda)*, reference `Sales Agreement AGR-2026-00001` | | |
+| 8 | SR (Rina) | Cek list `/app/sales-order` | — | Kolom **Agreement Status** & **Payment Status** tampil; filter Agreement Status tersedia di bar atas | | |
 
 > SO ini (`SAL-ORD-2026-00001`) dipakai lagi di TC-03 s/d TC-09, TC-12, TC-13.
 
@@ -292,8 +292,8 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SR | Buat SO seperti SO standar tetapi Customer = `CV Maju Bersama` → Save | Customer `CV Maju Bersama` | Draft tersimpan; Contact Email kosong | | |
-| 2 | SR | **Actions → Submit for Approval** | — | Ditolak dengan pesan ****"The customer has no email address. Add one so the signing link can be sent."** *(artinya: Customer tidak memiliki email. Tambahkan email agar link tanda tangan dapat dikirim.)***; Workflow State tetap `Draft`; tidak ada Sales Agreement baru | | |
+| 1 | SR (Rina) | Buat SO seperti SO standar tetapi Customer = `CV Maju Bersama` → Save | Customer `CV Maju Bersama` | Draft tersimpan; Contact Email kosong | | |
+| 2 | SR (Rina) | **Actions → Submit for Approval** | — | Ditolak dengan pesan ****"The customer has no email address. Add one so the signing link can be sent."** *(artinya: Customer tidak memiliki email. Tambahkan email agar link tanda tangan dapat dikirim.)***; Workflow State tetap `Draft`; tidak ada Sales Agreement baru | | |
 
 ---
 
@@ -303,12 +303,12 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SR | Di `SAL-ORD-2026-00001` klik **E-Sign → Copy Signing Link** → **Yes** | — | Alert "copied"; link format `http://site.localhost:8000/sign?token=<43 karakter>` | | |
-| 2 | CUST | Buka link di **Incognito** | link step 1 | Halaman **"Order Agreement"** *(artinya: Perjanjian Pesanan)* tanpa login. Menampilkan: Agreement No. `AGR-2026-00001`, Order No., Customer `PT Graha Sehat Sentosa`, Order Date, tabel item (2 baris: Water Purifier Standard, Air Purifier Room), Total 8.500.000, VAT 850.000, **Grand Total Rp 9.350.000**, Terms and Conditions, kotak tanda tangan kosong **"(Not signed yet)"** *(artinya: (Belum ditandatangani))*, form **Full Name** + kotak **Signature** + checkbox *"I have read and agree to the terms and conditions"* + tombol **Reject** *(Tolak)*, **Sign** *(Tanda Tangani)*, **Print / Save as PDF** *(Cetak / Simpan PDF)* | | |
-| 3 | SR | Reload `AGR-2026-00001` di Desk | — | Status `Viewed`, Viewed At terisi | | |
-| 4 | SR | Reload SO | — | Agreement Status `Viewed`; headline **"Customer has opened the agreement, waiting for signature"** *(artinya: Customer sudah membuka perjanjian…)* | | |
-| 5 | SR | View Activity Log | — | Ada `Agreement Viewed` (Pending → Viewed, actor type Customer) | | |
-| 6 | CUST | Refresh halaman `/sign` | — | Halaman tetap tampil; tidak ada log `Agreement Viewed` kedua | | |
+| 1 | SR (Rina) | Di `SAL-ORD-2026-00001` klik **E-Sign → Copy Signing Link** → **Yes** | — | Alert "copied"; link format `http://site.localhost:8000/sign?token=<43 karakter>` | | |
+| 2 | CUST (Andi) | Buka link di **Incognito** | link step 1 | Halaman **"Order Agreement"** *(artinya: Perjanjian Pesanan)* tanpa login. Menampilkan: Agreement No. `AGR-2026-00001`, Order No., Customer `PT Graha Sehat Sentosa`, Order Date, tabel item (2 baris: Water Purifier Standard, Air Purifier Room), Total 8.500.000, VAT 850.000, **Grand Total Rp 9.350.000**, Terms and Conditions, kotak tanda tangan kosong **"(Not signed yet)"** *(artinya: (Belum ditandatangani))*, form **Full Name** + kotak **Signature** + checkbox *"I have read and agree to the terms and conditions"* + tombol **Reject** *(Tolak)*, **Sign** *(Tanda Tangani)*, **Print / Save as PDF** *(Cetak / Simpan PDF)* | | |
+| 3 | SR (Rina) | Reload `AGR-2026-00001` di Desk | — | Status `Viewed`, Viewed At terisi | | |
+| 4 | SR (Rina) | Reload SO | — | Agreement Status `Viewed`; headline **"Customer has opened the agreement, waiting for signature"** *(artinya: Customer sudah membuka perjanjian…)* | | |
+| 5 | SR (Rina) | View Activity Log | — | Ada `Agreement Viewed` (Pending → Viewed, actor type Customer) | | |
+| 6 | CUST (Andi) | Refresh halaman `/sign` | — | Halaman tetap tampil; tidak ada log `Agreement Viewed` kedua | | |
 
 ---
 
@@ -318,10 +318,10 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | CUST | Isi nama, centang S&K, **tanpa** menggambar tanda tangan → **Sign** *(Tanda Tangani)* | Nama `Andi Wijaya` | Pesan **"Signature is required."** *(artinya: Tanda tangan wajib diisi.)*; tidak ada request tersimpan | | |
-| 2 | CUST | Gambar tanda tangan, **jangan** centang S&K → **Sign** *(Tanda Tangani)* | — | Pesan **"You must agree to the terms and conditions."** *(artinya: Anda harus menyetujui syarat & ketentuan.)* | | |
-| 3 | CUST | Nama diisi 2 huruf, gambar tanda tangan, centang S&K → **Sign** *(Tanda Tangani)* | Nama `Bu` | Pesan **"Full name is required (3–140 characters)."** *(artinya: Nama lengkap wajib diisi (3–140 karakter).)*; status agreement tetap `Viewed` | | |
-| 4 | CUST | Klik **Clear** *(Hapus)* di kotak tanda tangan | — | Kotak tanda tangan kosong kembali | | |
+| 1 | CUST (Andi) | Isi nama, centang S&K, **tanpa** menggambar tanda tangan → **Sign** *(Tanda Tangani)* | Nama `Andi Wijaya` | Pesan **"Signature is required."** *(artinya: Tanda tangan wajib diisi.)*; tidak ada request tersimpan | | |
+| 2 | CUST (Andi) | Gambar tanda tangan, **jangan** centang S&K → **Sign** *(Tanda Tangani)* | — | Pesan **"You must agree to the terms and conditions."** *(artinya: Anda harus menyetujui syarat & ketentuan.)* | | |
+| 3 | CUST (Andi) | Nama diisi 2 huruf, gambar tanda tangan, centang S&K → **Sign** *(Tanda Tangani)* | Nama `Bu` | Pesan **"Full name is required (3–140 characters)."** *(artinya: Nama lengkap wajib diisi (3–140 karakter).)*; status agreement tetap `Viewed` | | |
+| 4 | CUST (Andi) | Klik **Clear** *(Hapus)* di kotak tanda tangan | — | Kotak tanda tangan kosong kembali | | |
 
 ---
 
@@ -329,16 +329,16 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | CUST | Isi Nama, gambar tanda tangan, centang S&K → **Sign** *(Tanda Tangani)* | Nama `Andi Wijaya` | Diarahkan otomatis ke halaman **Order Payment** *(Pembayaran Pesanan)* (`/pay?token=…`) | | |
-| 2 | CUST | Periksa halaman `/pay` | — | Halaman **Order Payment** *(Pembayaran Pesanan)*: Order No., Customer, **Amount Due** *(Total Tagihan)* **Rp 9.350.000**, Status `Unpaid`, **Valid Until** *(Berlaku s/d, +24 jam)*, **Attempts Left** *(Sisa Percobaan)* `5`, tombol **Pay Now** *(Bayar Sekarang)* | | |
-| 3 | SR | Buka `AGR-2026-00001` | — | Status `Signed`; section **Signature** tampil: Signer Name `Andi Wijaya`, Signed At, Signer IP, gambar tanda tangan, **Signed PDF** terisi (`AGR-2026-00001-signed.pdf`), Signer Device terisi | | |
-| 4 | SR | Klik file Signed PDF | — | PDF terbuka: isi perjanjian + gambar tanda tangan + stempel **SIGNED** *(ditandatangani)* + IP & hash | | |
-| 5 | SR | Buka SO → sidebar **Attachments** | — | `AGR-2026-00001-signed.pdf` ikut ter-attach di SO | | |
-| 6 | SR | Lihat section E-Signature & Payment di SO | — | Agreement Status `Signed`; Payment Status `Link Sent`; Payment Link `PL-2026-00001`; headline biru **"Agreement signed, waiting for payment"** *(artinya: Perjanjian ditandatangani, menunggu pembayaran)* | | |
-| 7 | SR | Buka `PL-2026-00001` | — | Status `Unpaid`, Amount 9.350.000, Customer Email, Sales Person `rina.sales@example.com` (fetch), Gateway `Simulated`, Attempt Count 0 | | |
-| 8 | SR | View Activity Log | — | Bertambah: `Agreement Signed`, `Payment Link Created`, `Payment Link Sent` | | |
-| 9 | ADM | `/app/email-queue` | — | Email **"Payment for Order SAL-ORD-2026-00001"** *(artinya: Pembayaran Pesanan SAL-ORD-2026-00001)* ke customer **dengan lampiran** `AGR-2026-00001.pdf` | | |
-| 10 | CUST | Tekan **Back** ke halaman `/sign` lalu refresh | — | Pesan **"This agreement has been signed. The payment link has been sent to your email."** *(artinya: Perjanjian ini sudah ditandatangani…)*; form tanda tangan tidak tampil; dokumen menampilkan tanda tangan | | |
+| 1 | CUST (Andi) | Isi Nama, gambar tanda tangan, centang S&K → **Sign** *(Tanda Tangani)* | Nama `Andi Wijaya` | Diarahkan otomatis ke halaman **Order Payment** *(Pembayaran Pesanan)* (`/pay?token=…`) | | |
+| 2 | CUST (Andi) | Periksa halaman `/pay` | — | Halaman **Order Payment** *(Pembayaran Pesanan)*: Order No., Customer, **Amount Due** *(Total Tagihan)* **Rp 9.350.000**, Status `Unpaid`, **Valid Until** *(Berlaku s/d, +24 jam)*, **Attempts Left** *(Sisa Percobaan)* `5`, tombol **Pay Now** *(Bayar Sekarang)* | | |
+| 3 | SR (Rina) | Buka `AGR-2026-00001` | — | Status `Signed`; section **Signature** tampil: Signer Name `Andi Wijaya`, Signed At, Signer IP, gambar tanda tangan, **Signed PDF** terisi (`AGR-2026-00001-signed.pdf`), Signer Device terisi | | |
+| 4 | SR (Rina) | Klik file Signed PDF | — | PDF terbuka: isi perjanjian + gambar tanda tangan + stempel **SIGNED** *(ditandatangani)* + IP & hash | | |
+| 5 | SR (Rina) | Buka SO → sidebar **Attachments** | — | `AGR-2026-00001-signed.pdf` ikut ter-attach di SO | | |
+| 6 | SR (Rina) | Lihat section E-Signature & Payment di SO | — | Agreement Status `Signed`; Payment Status `Link Sent`; Payment Link `PL-2026-00001`; headline biru **"Agreement signed, waiting for payment"** *(artinya: Perjanjian ditandatangani, menunggu pembayaran)* | | |
+| 7 | SR (Rina) | Buka `PL-2026-00001` | — | Status `Unpaid`, Amount 9.350.000, Customer Email, Sales Person `rina.sales@example.com` (fetch), Gateway `Simulated`, Attempt Count 0 | | |
+| 8 | SR (Rina) | View Activity Log | — | Bertambah: `Agreement Signed`, `Payment Link Created`, `Payment Link Sent` | | |
+| 9 | ADM (Administrator) | `/app/email-queue` | — | Email **"Payment for Order SAL-ORD-2026-00001"** *(artinya: Pembayaran Pesanan SAL-ORD-2026-00001)* ke customer **dengan lampiran** `AGR-2026-00001.pdf` | | |
+| 10 | CUST (Andi) | Tekan **Back** ke halaman `/sign` lalu refresh | — | Pesan **"This agreement has been signed. The payment link has been sent to your email."** *(artinya: Perjanjian ini sudah ditandatangani…)*; form tanda tangan tidak tampil; dokumen menampilkan tanda tangan | | |
 
 ---
 
@@ -346,9 +346,9 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SR | Buka `AGR-2026-00001` → ikon **Print** | — | Print Format default = **Print Format Sales Agreement** | | |
-| 2 | SR | Periksa preview | — | Tampilan sama dengan halaman `/sign` (header, item, total, S&K, tanda tangan, stempel DITANDATANGANI) | | |
-| 3 | SR | Klik **PDF** | — | PDF ter-download / terbuka tanpa error | | |
+| 1 | SR (Rina) | Buka `AGR-2026-00001` → ikon **Print** | — | Print Format default = **Print Format Sales Agreement** | | |
+| 2 | SR (Rina) | Periksa preview | — | Tampilan sama dengan halaman `/sign` (header, item, total, S&K, tanda tangan, stempel DITANDATANGANI) | | |
+| 3 | SR (Rina) | Klik **PDF** | — | PDF ter-download / terbuka tanpa error | | |
 
 ---
 
@@ -356,11 +356,11 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | CUST | Di `/pay` klik **Pay Now** *(Bayar Sekarang)* | — | Diarahkan ke `/pay/gateway?ref=SIM-…` berlabel **SIMULATED PAYMENT GATEWAY**; Reference, Amount 9.350.000, Status `Pending` | | |
-| 2 | SR | Buka `PL-2026-00001` → `/app/payment-attempt` | — | Payment Attempt `PA-2026-000001` status `Pending`, Gateway Reference `SIM-YYYYMMDD-XXXXXXXX`; Payment Link Attempt Count `1` | | |
-| 3 | CUST | Klik **Simulate Failed Payment** *(Simulasikan Pembayaran Gagal)* | — | Kembali ke `/pay`; alert merah **"The last payment failed: Payment declined by the bank (simulated). Please try again."** *(artinya: Pembayaran terakhir gagal: Pembayaran ditolak oleh bank (simulasi))*; Sisa Percobaan `4`; tombol Bayar tetap ada | | |
-| 4 | SR | Cek Payment Attempt & Payment Link | — | Attempt `Failed`, Failure Reason terisi, Webhook Payload terisi (JSON); Payment Link tetap `Unpaid`, Failed Attempt Count `1`; SO Payment Status tetap `Link Sent` | | |
-| 5 | SR | View Activity Log | — | `Payment Initiated`, `Payment Failed` | | |
+| 1 | CUST (Andi) | Di `/pay` klik **Pay Now** *(Bayar Sekarang)* | — | Diarahkan ke `/pay/gateway?ref=SIM-…` berlabel **SIMULATED PAYMENT GATEWAY**; Reference, Amount 9.350.000, Status `Pending` | | |
+| 2 | SR (Rina) | Buka `PL-2026-00001` → `/app/payment-attempt` | — | Payment Attempt `PA-2026-000001` status `Pending`, Gateway Reference `SIM-YYYYMMDD-XXXXXXXX`; Payment Link Attempt Count `1` | | |
+| 3 | CUST (Andi) | Klik **Simulate Failed Payment** *(Simulasikan Pembayaran Gagal)* | — | Kembali ke `/pay`; alert merah **"The last payment failed: Payment declined by the bank (simulated). Please try again."** *(artinya: Pembayaran terakhir gagal: Pembayaran ditolak oleh bank (simulasi))*; Sisa Percobaan `4`; tombol Bayar tetap ada | | |
+| 4 | SR (Rina) | Cek Payment Attempt & Payment Link | — | Attempt `Failed`, Failure Reason terisi, Webhook Payload terisi (JSON); Payment Link tetap `Unpaid`, Failed Attempt Count `1`; SO Payment Status tetap `Link Sent` | | |
+| 5 | SR (Rina) | View Activity Log | — | `Payment Initiated`, `Payment Failed` | | |
 
 ---
 
@@ -368,14 +368,14 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | CUST | Di `/pay` klik **Pay Now** *(Bayar Sekarang)* → di gateway klik **Simulate Successful Payment** *(Simulasikan Pembayaran Berhasil)* | — | Kembali ke `/pay` dengan alert hijau **"Payment received. Thank you!"** *(artinya: Pembayaran sudah diterima. Terima kasih!)*; Status `Paid`; tombol Bayar hilang | | |
-| 2 | SR | Buka `PL-2026-00001` | — | Status `Paid`, Paid At terisi, **Payment Entry** `ACC-PAY-2026-00001` | | |
-| 3 | SR | Buka SO | — | Payment Status `Paid`; headline hijau **"Paid"** *(artinya: Lunas)*; **Advance Paid** = 9.350.000 | | |
-| 4 | ACC | Login ACC → buka `ACC-PAY-2026-00001` | — | Submitted; Payment Type `Receive`; Party `PT Graha Sehat Sentosa`; Mode of Payment `Online Payment`; Paid To `1121.001 - Bank Online Payment - PPP`; Paid Amount 9.350.000; Reference No = Gateway Reference `SIM-…`; tabel References: Sales Order `SAL-ORD-2026-00001` allocated 9.350.000 | | |
-| 5 | ACC | Di PE klik **View → Accounting Ledger** | — | Debit `Bank Online Payment` 9.350.000; Credit akun piutang customer 9.350.000 | | |
-| 6 | SR | View Activity Log | — | `Payment Succeeded`, `Payment Entry Created` | | |
-| 7 | SR | Login SR → ikon lonceng (Notification) | — | Notifikasi **"Sales Order SAL-ORD-2026-00001 has been paid"** *(artinya: Sales Order SAL-ORD-2026-00001 sudah dibayar)* | | |
-| 8 | ADM | `/app/email-queue` | — | Email ke SR (Order Paid) dan email **"Payment Receipt for Order …"** *(Bukti Pembayaran)* ke `<email customer>` | | |
+| 1 | CUST (Andi) | Di `/pay` klik **Pay Now** *(Bayar Sekarang)* → di gateway klik **Simulate Successful Payment** *(Simulasikan Pembayaran Berhasil)* | — | Kembali ke `/pay` dengan alert hijau **"Payment received. Thank you!"** *(artinya: Pembayaran sudah diterima. Terima kasih!)*; Status `Paid`; tombol Bayar hilang | | |
+| 2 | SR (Rina) | Buka `PL-2026-00001` | — | Status `Paid`, Paid At terisi, **Payment Entry** `ACC-PAY-2026-00001` | | |
+| 3 | SR (Rina) | Buka SO | — | Payment Status `Paid`; headline hijau **"Paid"** *(artinya: Lunas)*; **Advance Paid** = 9.350.000 | | |
+| 4 | ACC (Sari) | Login Sari → buka `ACC-PAY-2026-00001` | — | Submitted; Payment Type `Receive`; Party `PT Graha Sehat Sentosa`; Mode of Payment `Online Payment`; Paid To `1121.001 - Bank Online Payment - PPP`; Paid Amount 9.350.000; Reference No = Gateway Reference `SIM-…`; tabel References: Sales Order `SAL-ORD-2026-00001` allocated 9.350.000 | | |
+| 5 | ACC (Sari) | Di PE klik **View → Accounting Ledger** | — | Debit `Bank Online Payment` 9.350.000; Credit akun piutang customer 9.350.000 | | |
+| 6 | SR (Rina) | View Activity Log | — | `Payment Succeeded`, `Payment Entry Created` | | |
+| 7 | SR (Rina) | Login Rina → ikon lonceng (Notification) | — | Notifikasi **"Sales Order SAL-ORD-2026-00001 has been paid"** *(artinya: Sales Order SAL-ORD-2026-00001 sudah dibayar)* | | |
+| 8 | ADM (Administrator) | `/app/email-queue` | — | Email ke SR (Order Paid) dan email **"Payment Receipt for Order …"** *(Bukti Pembayaran)* ke `<email customer>` | | |
 
 ---
 
@@ -383,9 +383,9 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | CUST | Buka lagi URL `/pay/gateway?ref=…` dari TC-08 (history browser) | — | Status `Success`; tombol simulasi **tidak tampil** | | |
-| 2 | ADM | Jalankan curl berikut dua kali (ganti `<REF>`):<br>`curl -s -X POST http://site.localhost:8000/api/method/sales_esign.api.gateway.simulate_result -H "Content-Type: application/json" -d '{"gateway_reference":"<REF>","result":"success"}'` | ref TC-08 | Respons `{"message": {"result": "already_processed", "status": "Success"}}`; **tidak** ada Payment Entry kedua | | |
-| 3 | CUST | Refresh `/pay` | — | Tetap `Paid`, tombol Bayar tidak ada | | |
+| 1 | CUST (Andi) | Buka lagi URL `/pay/gateway?ref=…` dari TC-08 (history browser) | — | Status `Success`; tombol simulasi **tidak tampil** | | |
+| 2 | ADM (Administrator) | Jalankan curl berikut dua kali (ganti `<REF>`):<br>`curl -s -X POST http://site.localhost:8000/api/method/sales_esign.api.gateway.simulate_result -H "Content-Type: application/json" -d '{"gateway_reference":"<REF>","result":"success"}'` | ref TC-08 | Respons `{"message": {"result": "already_processed", "status": "Success"}}`; **tidak** ada Payment Entry kedua | | |
+| 3 | CUST (Andi) | Refresh `/pay` | — | Tetap `Paid`, tombol Bayar tidak ada | | |
 
 ---
 
@@ -393,15 +393,15 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SR, SM | Buat **SO standar** baru → Submit for Approval (SR) → Approve (SM) | — | `SAL-ORD-2026-00002`, agreement `AGR-2026-00002` Pending | | |
-| 2 | SR | E-Sign → **Copy Signing Link** | — | Link tersalin | | |
-| 3 | CUST | Buka link (Incognito) → klik **Reject** *(Tolak)* | — | Muncul dialog **"Reject Agreement"** *(artinya: Tolak Perjanjian)* berisi kolom **"Reason for rejection"** *(Alasan penolakan)* serta tombol **Cancel** *(Batal)* dan **Reject Agreement** (merah). Bukan popup bawaan browser | | |
-| 4 | CUST | Isi alasan pendek → **Reject Agreement** | Alasan `abc` | Kolom alasan bertanda merah dengan pesan **"Please enter at least 5 characters."** *(artinya: Isi minimal 5 karakter.)*; dialog tetap terbuka; status tidak berubah | | |
-| 5 | CUST | Klik **Cancel** | — | Dialog tertutup; halaman & status agreement tidak berubah | | |
-| 6 | CUST | Klik **Reject** lagi → isi alasan → **Reject Agreement** | Alasan `Harga belum sesuai penawaran` | Halaman reload: dokumen menampilkan stempel **REJECTED** dan **"Rejected … : Harga belum sesuai penawaran"** *(artinya: Ditolak … : Harga belum sesuai penawaran)*; form tanda tangan hilang | | |
-| 7 | SR | Buka `AGR-2026-00002` | — | Status `Rejected`; section Rejection tampil: Rejection Reason, Rejected At | | |
-| 8 | SR | Buka SO | — | Agreement Status `Rejected`; headline merah | | |
-| 9 | SR | Lonceng notifikasi & Email Queue | — | Notifikasi **"Agreement AGR-2026-00002 rejected by customer"** *(artinya: Perjanjian AGR-2026-00002 ditolak customer)* berisi alasan | | |
+| 1 | SR (Rina), SM (Dedi) | Buat **SO standar** baru → Submit for Approval (Rina) → Approve (Dedi) | — | `SAL-ORD-2026-00002`, agreement `AGR-2026-00002` Pending | | |
+| 2 | SR (Rina) | E-Sign → **Copy Signing Link** | — | Link tersalin | | |
+| 3 | CUST (Andi) | Buka link (Incognito) → klik **Reject** *(Tolak)* | — | Muncul dialog **"Reject Agreement"** *(artinya: Tolak Perjanjian)* berisi kolom **"Reason for rejection"** *(Alasan penolakan)* serta tombol **Cancel** *(Batal)* dan **Reject Agreement** (merah). Bukan popup bawaan browser | | |
+| 4 | CUST (Andi) | Isi alasan pendek → **Reject Agreement** | Alasan `abc` | Kolom alasan bertanda merah dengan pesan **"Please enter at least 5 characters."** *(artinya: Isi minimal 5 karakter.)*; dialog tetap terbuka; status tidak berubah | | |
+| 5 | CUST (Andi) | Klik **Cancel** | — | Dialog tertutup; halaman & status agreement tidak berubah | | |
+| 6 | CUST (Andi) | Klik **Reject** lagi → isi alasan → **Reject Agreement** | Alasan `Harga belum sesuai penawaran` | Halaman reload: dokumen menampilkan stempel **REJECTED** dan **"Rejected … : Harga belum sesuai penawaran"** *(artinya: Ditolak … : Harga belum sesuai penawaran)*; form tanda tangan hilang | | |
+| 7 | SR (Rina) | Buka `AGR-2026-00002` | — | Status `Rejected`; section Rejection tampil: Rejection Reason, Rejected At | | |
+| 8 | SR (Rina) | Buka SO | — | Agreement Status `Rejected`; headline merah | | |
+| 9 | SR (Rina) | Lonceng notifikasi & Email Queue | — | Notifikasi **"Agreement AGR-2026-00002 rejected by customer"** *(artinya: Perjanjian AGR-2026-00002 ditolak customer)* berisi alasan | | |
 
 ---
 
@@ -409,15 +409,15 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SR, SM | Buat **SO standar** (`SAL-ORD-2026-00003`) → Submit for Approval (SR) → Approve (SM) → Copy Signing Link (SR) | — | `AGR-2026-00003` Pending | | |
-| 2 | CUST | Buka link → tanda tangani (**jangan bayar**) | Nama `Andi Wijaya` | Agreement Signed; `PL-2026-0000X` Unpaid; simpan URL `/pay` | | |
-| 3 | SM | Login **SM** → di SO klik **Update Items** → ubah Qty `WP-STD-01` 1 → 2 → **Update** | Qty 2 | Update berhasil; Grand Total baru **Rp 14.850.000** (Net 13.500.000 + VAT 1.350.000) | | |
-| 4 | SR | Reload SO | — | Agreement Status `Pending`; Sales Agreement = **agreement baru** (`AGR-2026-0000Y`); Payment Status `Not Applicable`; Payment Link kosong | | |
-| 5 | SR | Buka agreement lama `AGR-2026-00003` | — | Status `Cancelled`, Cancel Reason **"Sales Order changed"** *(artinya: Sales Order diubah)* | | |
-| 6 | SR | Buka agreement baru | — | Status `Pending`; **Replaces Agreement** = `AGR-2026-00003`; Grand Total 14.850.000 | | |
-| 7 | SR | Buka Payment Link lama | — | Status `Cancelled` | | |
-| 8 | CUST | Buka URL `/pay` lama dari step 2 | — | **"This payment link is no longer valid. Please contact your sales representative."** *(artinya: Link pembayaran sudah tidak berlaku. Silakan hubungi sales Anda.)*; tidak ada tombol Bayar | | |
-| 9 | SR | View Activity Log | — | `Agreement Cancelled`, `Payment Link Cancelled`, `Order Changed`, `Agreement Created`, `Signing Link Sent` | | |
+| 1 | SR (Rina), SM (Dedi) | Buat **SO standar** (`SAL-ORD-2026-00003`) → Submit for Approval (Rina) → Approve (Dedi) → Copy Signing Link (Rina) | — | `AGR-2026-00003` Pending | | |
+| 2 | CUST (Andi) | Buka link → tanda tangani (**jangan bayar**) | Nama `Andi Wijaya` | Agreement Signed; `PL-2026-0000X` Unpaid; simpan URL `/pay` | | |
+| 3 | SM (Dedi) | Login **SM** → di SO klik **Update Items** → ubah Qty `WP-STD-01` 1 → 2 → **Update** | Qty 2 | Update berhasil; Grand Total baru **Rp 14.850.000** (Net 13.500.000 + VAT 1.350.000) | | |
+| 4 | SR (Rina) | Reload SO | — | Agreement Status `Pending`; Sales Agreement = **agreement baru** (`AGR-2026-0000Y`); Payment Status `Not Applicable`; Payment Link kosong | | |
+| 5 | SR (Rina) | Buka agreement lama `AGR-2026-00003` | — | Status `Cancelled`, Cancel Reason **"Sales Order changed"** *(artinya: Sales Order diubah)* | | |
+| 6 | SR (Rina) | Buka agreement baru | — | Status `Pending`; **Replaces Agreement** = `AGR-2026-00003`; Grand Total 14.850.000 | | |
+| 7 | SR (Rina) | Buka Payment Link lama | — | Status `Cancelled` | | |
+| 8 | CUST (Andi) | Buka URL `/pay` lama dari step 2 | — | **"This payment link is no longer valid. Please contact your sales representative."** *(artinya: Link pembayaran sudah tidak berlaku. Silakan hubungi sales Anda.)*; tidak ada tombol Bayar | | |
+| 9 | SR (Rina) | View Activity Log | — | `Agreement Cancelled`, `Payment Link Cancelled`, `Order Changed`, `Agreement Created`, `Signing Link Sent` | | |
 
 ---
 
@@ -427,8 +427,8 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SM | **Update Items** → Qty `WP-STD-01` 1 → 2 → Update | Qty 2 | Ditolak: **"This order has been paid and can no longer be changed."** *(artinya: Pesanan sudah dibayar dan tidak dapat diubah.)* | | |
-| 2 | SM | Login SM → **Actions → Cancel** | — | Ditolak: **"This order has been paid. Cancel the Payment Entry first."** *(artinya: Pesanan sudah dibayar. Batalkan Payment Entry terlebih dahulu.)*; Workflow State tetap `Approved` | | |
+| 1 | SM (Dedi) | **Update Items** → Qty `WP-STD-01` 1 → 2 → Update | Qty 2 | Ditolak: **"This order has been paid and can no longer be changed."** *(artinya: Pesanan sudah dibayar dan tidak dapat diubah.)* | | |
+| 2 | SM (Dedi) | Login Dedi → **Actions → Cancel** | — | Ditolak: **"This order has been paid. Cancel the Payment Entry first."** *(artinya: Pesanan sudah dibayar. Batalkan Payment Entry terlebih dahulu.)*; Workflow State tetap `Approved` | | |
 
 ---
 
@@ -438,11 +438,11 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | ACC | Buka `ACC-PAY-2026-00001` → **Cancel** | — | PE `Cancelled` | | |
-| 2 | SR | Buka `PL-2026-00001` | — | Status `Cancelled`, Cancel Reason **"Payment Entry ACC-PAY-2026-00001 cancelled"** *(artinya: Payment Entry ACC-PAY-2026-00001 dibatalkan)* | | |
-| 3 | SR | Buka SO | — | Payment Status `Cancelled`; Advance Paid 0; tombol **E-Sign → Resend Payment Link** tersedia | | |
-| 4 | SR | Klik **E-Sign → Resend Payment Link** | — | Alert **"Link sent to <email customer>"** *(artinya: Link dikirim ke <email customer>)*; Payment Status `Link Sent`; Payment Link = link **baru** `Unpaid` | | |
-| 5 | SR | View Activity Log | — | `Payment Entry Cancelled`, `Payment Link Created`, `Payment Link Resent` | | |
+| 1 | ACC (Sari) | Buka `ACC-PAY-2026-00001` → **Cancel** | — | PE `Cancelled` | | |
+| 2 | SR (Rina) | Buka `PL-2026-00001` | — | Status `Cancelled`, Cancel Reason **"Payment Entry ACC-PAY-2026-00001 cancelled"** *(artinya: Payment Entry ACC-PAY-2026-00001 dibatalkan)* | | |
+| 3 | SR (Rina) | Buka SO | — | Payment Status `Cancelled`; Advance Paid 0; tombol **E-Sign → Resend Payment Link** tersedia | | |
+| 4 | SR (Rina) | Klik **E-Sign → Resend Payment Link** | — | Alert **"Link sent to <email customer>"** *(artinya: Link dikirim ke <email customer>)*; Payment Status `Link Sent`; Payment Link = link **baru** `Unpaid` | | |
+| 5 | SR (Rina) | View Activity Log | — | `Payment Entry Cancelled`, `Payment Link Created`, `Payment Link Resent` | | |
 
 ---
 
@@ -450,11 +450,11 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SR, SM | Buat **SO standar** (`SAL-ORD-2026-0000Z`) → Submit for Approval (SR) → Approve (SM) → Copy Signing Link (SR) | — | Agreement Pending | | |
-| 2 | SM | Login SM → **Actions → Cancel** | — | SO `Cancelled`; Workflow State `Cancelled` | | |
-| 3 | SM | Cek agreement SO tsb | — | Status `Cancelled`, Cancel Reason **"Sales Order cancelled"** *(artinya: Sales Order dibatalkan)*; SO Agreement Status `Cancelled` | | |
-| 4 | CUST | Buka link dari step 1 | — | **"This link is no longer valid. Please contact your sales representative."** *(artinya: Link ini sudah tidak berlaku. Silakan hubungi sales Anda.)* | | |
-| 5 | SM | **Amend** SO yang dicancel → Save | — | SO amendment: Workflow State `Draft`, Agreement Status `Not Sent`, Sales Agreement kosong, Payment Status `Not Applicable` (No Copy) | | |
+| 1 | SR (Rina), SM (Dedi) | Buat **SO standar** (`SAL-ORD-2026-0000Z`) → Submit for Approval (Rina) → Approve (Dedi) → Copy Signing Link (Rina) | — | Agreement Pending | | |
+| 2 | SM (Dedi) | Login Dedi → **Actions → Cancel** | — | SO `Cancelled`; Workflow State `Cancelled` | | |
+| 3 | SM (Dedi) | Cek agreement SO tsb | — | Status `Cancelled`, Cancel Reason **"Sales Order cancelled"** *(artinya: Sales Order dibatalkan)*; SO Agreement Status `Cancelled` | | |
+| 4 | CUST (Andi) | Buka link dari step 1 | — | **"This link is no longer valid. Please contact your sales representative."** *(artinya: Link ini sudah tidak berlaku. Silakan hubungi sales Anda.)* | | |
+| 5 | SM (Dedi) | **Amend** SO yang dicancel → Save | — | SO amendment: Workflow State `Draft`, Agreement Status `Not Sent`, Sales Agreement kosong, Payment Status `Not Applicable` (No Copy) | | |
 
 ---
 
@@ -462,12 +462,12 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SR | Pada SO dengan agreement `Pending`/`Viewed` (mis. agreement baru dari TC-11) → **Copy Signing Link** → simpan sebagai *Link A* | — | Link A tersalin | | |
-| 2 | SR | **Copy Signing Link** lagi → *Link B* | — | Link B berbeda dari Link A | | |
-| 3 | CUST | Buka Link A | — | **"This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative."** *(artinya: Link tidak valid atau sudah diganti. Gunakan link terbaru yang dikirim ke email Anda, atau hubungi sales Anda.)* | | |
-| 4 | CUST | Buka Link B | — | Halaman perjanjian tampil normal | | |
-| 5 | SR | **Resend Signing Link** | — | Alert **"Link sent to <email customer>"** *(artinya: Link dikirim ke <email customer>)*; email baru di Email Queue; log `Signing Link Resent` | | |
-| 6 | SR | Pada SO yang agreement-nya `Signed`/`Rejected` | — | Tombol Resend/Copy Signing Link **tidak tampil** | | |
+| 1 | SR (Rina) | Pada SO dengan agreement `Pending`/`Viewed` (mis. agreement baru dari TC-11) → **Copy Signing Link** → simpan sebagai *Link A* | — | Link A tersalin | | |
+| 2 | SR (Rina) | **Copy Signing Link** lagi → *Link B* | — | Link B berbeda dari Link A | | |
+| 3 | CUST (Andi) | Buka Link A | — | **"This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative."** *(artinya: Link tidak valid atau sudah diganti. Gunakan link terbaru yang dikirim ke email Anda, atau hubungi sales Anda.)* | | |
+| 4 | CUST (Andi) | Buka Link B | — | Halaman perjanjian tampil normal | | |
+| 5 | SR (Rina) | **Resend Signing Link** | — | Alert **"Link sent to <email customer>"** *(artinya: Link dikirim ke <email customer>)*; email baru di Email Queue; log `Signing Link Resent` | | |
+| 6 | SR (Rina) | Pada SO yang agreement-nya `Signed`/`Rejected` | — | Tombol Resend/Copy Signing Link **tidak tampil** | | |
 
 ---
 
@@ -475,13 +475,13 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SR, SM | Buat SO standar → Submit for Approval (SR) → Approve (SM) → Copy Signing Link (SR) | — | Agreement `AGR-…` Pending | | |
-| 2 | ADM | Mundurkan masa berlaku (simulasi waktu):<br>`bench --site site.com execute frappe.db.set_value --args "['Sales Agreement', '<AGR>', 'expires_at', '2026-01-01 00:00:00']"` | `<AGR>` = nama agreement | — | | |
-| 3 | ADM | Jalankan job scheduler:<br>`bench --site site.com execute sales_esign.tasks.expire_agreements` | — | Selesai tanpa error | | |
-| 4 | SR | Buka agreement & SO | — | Agreement `Expired`; SO Agreement Status `Expired`; tombol Resend/Copy Signing Link tersedia | | |
-| 5 | SR | Notifikasi lonceng | — | **"Signing link for … has expired"** *(artinya: Link tanda tangan … kedaluwarsa)* | | |
-| 6 | CUST | Buka link step 1 | — | **"This link has expired. Please contact your sales representative."** *(artinya: Link sudah kedaluwarsa. Silakan hubungi sales Anda.)* | | |
-| 7 | SR | **Resend Signing Link** | — | Agreement kembali `Pending`, Expires At baru (+72 jam); link baru bisa dibuka | | |
+| 1 | SR (Rina), SM (Dedi) | Buat SO standar → Submit for Approval (Rina) → Approve (Dedi) → Copy Signing Link (Rina) | — | Agreement `AGR-…` Pending | | |
+| 2 | ADM (Administrator) | Mundurkan masa berlaku (simulasi waktu):<br>`bench --site site.com execute frappe.db.set_value --args "['Sales Agreement', '<AGR>', 'expires_at', '2026-01-01 00:00:00']"` | `<AGR>` = nama agreement | — | | |
+| 3 | ADM (Administrator) | Jalankan job scheduler:<br>`bench --site site.com execute sales_esign.tasks.expire_agreements` | — | Selesai tanpa error | | |
+| 4 | SR (Rina) | Buka agreement & SO | — | Agreement `Expired`; SO Agreement Status `Expired`; tombol Resend/Copy Signing Link tersedia | | |
+| 5 | SR (Rina) | Notifikasi lonceng | — | **"Signing link for … has expired"** *(artinya: Link tanda tangan … kedaluwarsa)* | | |
+| 6 | CUST (Andi) | Buka link step 1 | — | **"This link has expired. Please contact your sales representative."** *(artinya: Link sudah kedaluwarsa. Silakan hubungi sales Anda.)* | | |
+| 7 | SR (Rina) | **Resend Signing Link** | — | Agreement kembali `Pending`, Expires At baru (+72 jam); link baru bisa dibuka | | |
 
 ---
 
@@ -489,12 +489,12 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SM | `/app/sales-e-sign-settings` → Max Payment Attempts = `2` → Save | 2 | Tersimpan | | |
-| 2 | SR / CUST | Buat SO standar → Submit for Approval (SR) → Approve (SM) → tanda tangani → di `/pay` lakukan **Pay Now → Simulate Failed Payment** *(Bayar → Gagal)* sebanyak 2× | — | Setelah gagal ke-2: `/pay` menampilkan **"This payment link is no longer valid. Please contact your sales representative."** *(artinya: Link pembayaran sudah tidak berlaku…)*; tombol Bayar hilang | | |
-| 3 | SR | Cek Payment Link & SO | — | Payment Link `Cancelled`, Cancel Reason **"Maximum payment attempts reached"** *(artinya: Batas percobaan pembayaran tercapai)*, Failed Attempt Count 2; SO Payment Status `Cancelled` | | |
-| 4 | SR | Notifikasi | — | **"Payment link … is Cancelled"** *(artinya: Link pembayaran … Cancelled)* | | |
-| 5 | SR | **Resend Payment Link** | — | Payment Link baru `Unpaid` dengan Failed Attempt Count 0 | | |
-| 6 | SM | Kembalikan Max Payment Attempts = `5` | 5 | Tersimpan | | |
+| 1 | SM (Dedi) | `/app/sales-e-sign-settings` → Max Payment Attempts = `2` → Save | 2 | Tersimpan | | |
+| 2 | SR (Rina) / CUST (Andi) | Buat SO standar → Submit for Approval (Rina) → Approve (Dedi) → tanda tangani → di `/pay` lakukan **Pay Now → Simulate Failed Payment** *(Bayar → Gagal)* sebanyak 2× | — | Setelah gagal ke-2: `/pay` menampilkan **"This payment link is no longer valid. Please contact your sales representative."** *(artinya: Link pembayaran sudah tidak berlaku…)*; tombol Bayar hilang | | |
+| 3 | SR (Rina) | Cek Payment Link & SO | — | Payment Link `Cancelled`, Cancel Reason **"Maximum payment attempts reached"** *(artinya: Batas percobaan pembayaran tercapai)*, Failed Attempt Count 2; SO Payment Status `Cancelled` | | |
+| 4 | SR (Rina) | Notifikasi | — | **"Payment link … is Cancelled"** *(artinya: Link pembayaran … Cancelled)* | | |
+| 5 | SR (Rina) | **Resend Payment Link** | — | Payment Link baru `Unpaid` dengan Failed Attempt Count 0 | | |
+| 6 | SM (Dedi) | Kembalikan Max Payment Attempts = `5` | 5 | Tersimpan | | |
 
 ---
 
@@ -502,10 +502,10 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | CUST | Buka `http://site.localhost:8000/sign?token=salah` | token `salah` | **"This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative."** *(artinya: Link tidak valid atau sudah diganti. Gunakan link terbaru yang dikirim ke email Anda, atau hubungi sales Anda.)* | | |
-| 2 | CUST | Buka `http://site.localhost:8000/sign` (tanpa token) | — | **"This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative."** *(artinya: Link tidak valid atau sudah diganti. Gunakan link terbaru yang dikirim ke email Anda, atau hubungi sales Anda.)* | | |
-| 3 | CUST | Buka `http://site.localhost:8000/pay?token=salah` | — | **"This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative."** *(artinya: Link tidak valid atau sudah diganti. Gunakan link terbaru yang dikirim ke email Anda, atau hubungi sales Anda.)* | | |
-| 4 | CUST | Buka `http://site.localhost:8000/pay/gateway?ref=SIM-SALAH` | — | **"Transaction not found."** *(artinya: Transaksi tidak ditemukan.)* | | |
+| 1 | CUST (Andi) | Buka `http://site.localhost:8000/sign?token=salah` | token `salah` | **"This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative."** *(artinya: Link tidak valid atau sudah diganti. Gunakan link terbaru yang dikirim ke email Anda, atau hubungi sales Anda.)* | | |
+| 2 | CUST (Andi) | Buka `http://site.localhost:8000/sign` (tanpa token) | — | **"This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative."** *(artinya: Link tidak valid atau sudah diganti. Gunakan link terbaru yang dikirim ke email Anda, atau hubungi sales Anda.)* | | |
+| 3 | CUST (Andi) | Buka `http://site.localhost:8000/pay?token=salah` | — | **"This link is invalid or has been replaced. Please use the latest link sent to your email, or contact your sales representative."** *(artinya: Link tidak valid atau sudah diganti. Gunakan link terbaru yang dikirim ke email Anda, atau hubungi sales Anda.)* | | |
+| 4 | CUST (Andi) | Buka `http://site.localhost:8000/pay/gateway?ref=SIM-SALAH` | — | **"Transaction not found."** *(artinya: Transaksi tidak ditemukan.)* | | |
 
 ---
 
@@ -513,14 +513,14 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SR | `/app/sales-agreement` | — | List tampil (Read); **tidak ada** tombol *+ Add Sales Agreement* | | |
-| 2 | SR | Buka Sales Agreement | — | Semua field read-only; tidak ada tombol Save / Delete | | |
-| 3 | SR | `/app/sales-e-sign-settings` | — | Ditolak (Not Permitted) | | |
-| 4 | SM | `/app/sales-e-sign-settings` | — | Bisa dibuka & diubah | | |
-| 5 | ACC | `/app/payment-attempt` | — | List tampil (Read, Report, Export) | | |
+| 1 | SR (Rina) | `/app/sales-agreement` | — | List tampil (Read); **tidak ada** tombol *+ Add Sales Agreement* | | |
+| 2 | SR (Rina) | Buka Sales Agreement | — | Semua field read-only; tidak ada tombol Save / Delete | | |
+| 3 | SR (Rina) | `/app/sales-e-sign-settings` | — | Ditolak (Not Permitted) | | |
+| 4 | SM (Dedi) | `/app/sales-e-sign-settings` | — | Bisa dibuka & diubah | | |
+| 5 | ACC (Sari) | `/app/payment-attempt` | — | List tampil (Read, Report, Export) | | |
 | 6 | Guest | `curl -s http://site.localhost:8000/api/resource/Sales%20Agreement` | — | HTTP 403 / `PermissionError` (data tidak bocor) | | |
 | 7 | Guest | `curl -s -X POST http://site.localhost:8000/api/method/sales_esign.api.internal.resend_signing_link -d "sales_order=SAL-ORD-2026-00001"` | — | Ditolak (403 / login required) | | |
-| 8 | SR | `/app/permission-manager` (login ADM) → Document Type Sales Agreement | — | Sesuai tabel permission di SETUP-GUIDE §6.1 | | |
+| 8 | SR (Rina) | `/app/permission-manager` (login ADM) → Document Type Sales Agreement | — | Sesuai tabel permission di SETUP-GUIDE §6.1 | | |
 
 ---
 
@@ -528,9 +528,9 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | ADM | `curl -s -o /dev/null -w "%{http_code}\n" -X POST http://site.localhost:8000/api/method/sales_esign.api.gateway.webhook -H "Content-Type: application/json" -H "X-Signature: salah" -d '{"gateway_reference":"SIM-X","status":"success","amount":1}'` | signature salah | `401`; tidak ada perubahan data | | |
-| 2 | ADM | Ulangi tanpa header `X-Signature` | — | `401` | | |
-| 3 | ADM | `curl -s -X POST http://site.localhost:8000/api/method/sales_esign.api.gateway.simulate_result -H "Content-Type: application/json" -d '{"gateway_reference":"SIM-SALAH","result":"success"}'` | ref tidak dikenal | `404` **"Unknown gateway reference."** *(artinya: Gateway reference tidak dikenal.)* | | |
+| 1 | ADM (Administrator) | `curl -s -o /dev/null -w "%{http_code}\n" -X POST http://site.localhost:8000/api/method/sales_esign.api.gateway.webhook -H "Content-Type: application/json" -H "X-Signature: salah" -d '{"gateway_reference":"SIM-X","status":"success","amount":1}'` | signature salah | `401`; tidak ada perubahan data | | |
+| 2 | ADM (Administrator) | Ulangi tanpa header `X-Signature` | — | `401` | | |
+| 3 | ADM (Administrator) | `curl -s -X POST http://site.localhost:8000/api/method/sales_esign.api.gateway.simulate_result -H "Content-Type: application/json" -d '{"gateway_reference":"SIM-SALAH","result":"success"}'` | ref tidak dikenal | `404` **"Unknown gateway reference."** *(artinya: Gateway reference tidak dikenal.)* | | |
 
 ---
 
@@ -538,9 +538,9 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SM | Sidebar → **Sales E-Sign** | — | Workspace tampil: 4 Number Card (Awaiting Signature, Awaiting Payment, Paid This Month, Rejected or Expired), Shortcut (Sales Order, Sales Agreement, Payment Link), Card Transactions / Monitoring / Settings | | |
-| 2 | SM | Bandingkan angka Number Card dengan list | — | Angka sesuai jumlah dokumen per status dari test sebelumnya | | |
-| 3 | SM | Klik Number Card **Awaiting Signature** | — | Membuka list Sales Agreement terfilter status Pending/Viewed | | |
+| 1 | SM (Dedi) | Sidebar → **Sales E-Sign** | — | Workspace tampil: 4 Number Card (Awaiting Signature, Awaiting Payment, Paid This Month, Rejected or Expired), Shortcut (Sales Order, Sales Agreement, Payment Link), Card Transactions / Monitoring / Settings | | |
+| 2 | SM (Dedi) | Bandingkan angka Number Card dengan list | — | Angka sesuai jumlah dokumen per status dari test sebelumnya | | |
+| 3 | SM (Dedi) | Klik Number Card **Awaiting Signature** | — | Membuka list Sales Agreement terfilter status Pending/Viewed | | |
 
 ---
 
@@ -550,13 +550,13 @@ Format kolom: **Step** · **Aktor** · **Action** · **Test Data** · **Expected
 
 | Step | Aktor | Action | Test Data | Expected Result | Actual | Status |
 |---|---|---|---|---|---|---|
-| 1 | SR | Buat **SO standar** → **Actions → Submit for Approval** | — | Workflow State `Pending Approval`; field SO read-only bagi Rina | | |
-| 2 | SM | **Actions → Reject** | — | Workflow State `Rejected`; SO tetap Draft; **tidak ada** Sales Agreement / email ke customer | | |
-| 3 | SR | **Actions → Revise** | — | Workflow State `Draft`; SO bisa diedit lagi | | |
-| 4 | SR | Ubah Qty `AP-ROOM-01` → `2` → Save → **Submit for Approval** | Qty 2 | `Pending Approval` | | |
-| 5 | SM | **Actions → Approve** | — | `Approved`; Sales Agreement dibuat dengan Grand Total baru (Net 12.000.000 + VAT 1.200.000 = **Rp 13.200.000**) | | |
-| 6 | SM | Buat SO standar **atas nama Dedi sendiri** → Submit for Approval → buka **Actions** | — | Aksi **Approve** tidak tersedia untuk Dedi (self-approval dinonaktifkan); harus di-approve Sales Manager lain atau Administrator | | |
-| 7 | SR | Pada SO berstatus `Approved`, klik **Update Items** → ubah Qty → Update | — | Ditolak: "You are not allowed to update as per the conditions set in Sales Order Approval Workflow." — perubahan setelah approval hanya oleh Sales Manager | | |
+| 1 | SR (Rina) | Buat **SO standar** → **Actions → Submit for Approval** | — | Workflow State `Pending Approval`; field SO read-only bagi Rina | | |
+| 2 | SM (Dedi) | **Actions → Reject** | — | Workflow State `Rejected`; SO tetap Draft; **tidak ada** Sales Agreement / email ke customer | | |
+| 3 | SR (Rina) | **Actions → Revise** | — | Workflow State `Draft`; SO bisa diedit lagi | | |
+| 4 | SR (Rina) | Ubah Qty `AP-ROOM-01` → `2` → Save → **Submit for Approval** | Qty 2 | `Pending Approval` | | |
+| 5 | SM (Dedi) | **Actions → Approve** | — | `Approved`; Sales Agreement dibuat dengan Grand Total baru (Net 12.000.000 + VAT 1.200.000 = **Rp 13.200.000**) | | |
+| 6 | SM (Dedi) | Buat SO standar **atas nama Dedi sendiri** → Submit for Approval → buka **Actions** | — | Aksi **Approve** tidak tersedia untuk Dedi (self-approval dinonaktifkan); harus di-approve Sales Manager lain atau Administrator | | |
+| 7 | SR (Rina) | Pada SO berstatus `Approved`, klik **Update Items** → ubah Qty → Update | — | Ditolak: "You are not allowed to update as per the conditions set in Sales Order Approval Workflow." — perubahan setelah approval hanya oleh Sales Manager | | |
 
 ---
 
