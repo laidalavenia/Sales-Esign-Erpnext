@@ -1,4 +1,4 @@
-"""Demo / test data for the e-sign flow (see docs/TEST-SCENARIOS.md).
+"""Demo data for the e-sign flow (users, customers, items).
 
 bench --site <site> execute sales_esign.demo.create_demo_data
 
