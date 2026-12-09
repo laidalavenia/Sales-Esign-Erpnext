@@ -305,6 +305,8 @@ Unique keys: `token_hash` (Sales Agreement, Payment Link) and `gateway_reference
 
 ## 4. Integration with ERPNext
 
+Built on Frappe 15.92 / ERPNext 15.92 with MariaDB 10.6 and Redis; full versions are listed under [Tech Stack](../README.md#tech-stack) in the README.
+
 
 | ERPNext object | How the app integrates |
 |---|---|

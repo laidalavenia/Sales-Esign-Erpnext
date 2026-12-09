@@ -4,32 +4,88 @@ A Frappe / ERPNext app that adds **customer e-signature and online payment** to 
 
 A Sales Representative creates a Sales Order, a Sales Manager approves it, and the customer receives an email to review and sign the order agreement online. Once signed, the customer receives a payment link. A successful payment automatically creates a submitted ERPNext **Payment Entry** against the Sales Order. Every step is tracked on the Sales Order and in an audit log.
 
-| | |
-|---|---|
-| Author | Laida L |
-| Frappe / ERPNext | v15 |
-| License | MIT |
-
 ---
+
+## Quick Start
+
+You need a Frappe bench with **Frappe v15** and **ERPNext v15** already installed.
+
+**1. Install the app**
+
+```bash
+cd frappe-bench
+bench get-app https://github.com/laidalavenia/Sales-Esign-Erpnext.git
+bench --site <your-site> install-app sales_esign
+bench --site <your-site> migrate
+```
+
+**2. (Optional) Load demo users, customers and items**
+
+```bash
+bench --site <your-site> execute sales_esign.demo.create_demo_data
+```
+
+**3. Start the server**
+
+```bash
+bench start
+```
+
+Open `http://<your-site>:8000` and log in.
+
+**4. One-time setup in Desk**
+
+- **Mode of Payment → Online Payment**: set your company's bank account as *Default Account*.
+- **Email Account** (optional): add an outgoing account to actually deliver emails. Without it, emails are visible in **Email Queue**.
+
+**5. Try the flow**
+
+1. Log in as a Sales User (demo: `rina.sales@example.com` / `Demo@12345`), create a Sales Order for *PT Graha Sehat Sentosa* → **Save** → **Actions → Submit for Approval**.
+2. Log in as a Sales Manager (demo: `dedi.manager@example.com` / `Demo@12345`) → open the order → **Actions → Approve**.
+3. Open the signing link from the customer email (or **E-Sign → Copy Signing Link** on the Sales Order) in a private window → **Sign**.
+4. On the payment page click **Pay Now** → **Simulate Successful Payment**.
+5. Back on the Sales Order: status **Paid** and a submitted **Payment Entry**.
 
 ## Contents
 
-1. [Features](#features)
-2. [How It Works](#how-it-works)
-3. [Screenshots](#screenshots)
-4. [Installation](#installation)
-5. [Configuration](#configuration)
-6. [Using the App](#using-the-app)
-7. [Data Model](#data-model)
-8. [Statuses](#statuses)
-9. [API](#api)
-10. [Background Jobs](#background-jobs)
-11. [Security](#security)
-12. [Project Structure](#project-structure)
-13. [Troubleshooting](#troubleshooting)
-14. [Contributing](#contributing)
+1. [Quick Start](#quick-start)
+2. [Tech Stack](#tech-stack)
+3. [Features](#features)
+4. [How It Works](#how-it-works)
+5. [Screenshots](#screenshots)
+6. [Installation](#installation)
+7. [Configuration](#configuration)
+8. [Using the App](#using-the-app)
+9. [Data Model](#data-model)
+10. [Statuses](#statuses)
+11. [API](#api)
+12. [Background Jobs](#background-jobs)
+13. [Security](#security)
+14. [Project Structure](#project-structure)
+15. [Troubleshooting](#troubleshooting)
+16. [Contributing](#contributing)
 
 **Full documentation:** [docs/TECHNICAL.md](docs/TECHNICAL.md) covers the business requirements and their interpretation, the proposed workflow and statuses, the **database structure and entity relationships** (ERD and field-level tables), validations and exception handling, potential issues and how they are handled, technical approach and design decisions, assumptions and future improvements.
+
+---
+
+## Tech Stack
+
+| Component | Version | Used for |
+|---|---|---|
+| Frappe Framework | 15.92.0 | Application framework (DocTypes, REST API, web pages, scheduler) |
+| ERPNext | 15.92.2 | Sales Order, Customer, Item, Payment Entry, accounting |
+| Python | 3.12.3 | Server-side code |
+| MariaDB | 10.6.27 | Database |
+| Redis | 8.8.0 | Cache and background job queue (RQ) |
+| Node.js / Yarn | 23.11.0 / 1.22.22 | Frappe asset build |
+| Bench CLI | 5.31.0 | Site and app management |
+| wkhtmltopdf | 0.12.6 (patched Qt) | PDF generation (print format, signed agreement) |
+| Jinja | bundled with Frappe | Web pages, email templates, print format |
+| jQuery / Bootstrap | 3.7.0 / 4.6.2 (bundled with Frappe) | Customer pages and dialogs |
+| jSignature | v2 (bundled with Frappe) | Drawing the signature |
+
+No additional Python or JavaScript packages are required. The payment gateway is simulated; email delivery uses any SMTP account configured in Frappe.
 
 ---
 
