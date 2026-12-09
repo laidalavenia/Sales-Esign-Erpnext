@@ -1,0 +1,16 @@
+<p>Yth. {{ agreement.customer_name | e }},</p>
+
+<p>Terima kasih atas pesanan Anda. Silakan tinjau dan tandatangani perjanjian pesanan berikut:</p>
+
+<table cellpadding="4">
+  <tr><td>No. Pesanan</td><td><strong>{{ agreement.sales_order }}</strong></td></tr>
+  <tr><td>Total</td><td><strong>{{ frappe.utils.fmt_money(agreement.grand_total, currency=agreement.currency) }}</strong></td></tr>
+  <tr><td>Berlaku s/d</td><td>{{ frappe.utils.format_datetime(agreement.expires_at) }}</td></tr>
+</table>
+
+<p style="margin: 20px 0">
+  <a href="{{ url }}" style="background: #2490ef; color: #fff; padding: 10px 18px; border-radius: 6px; text-decoration: none">Tinjau &amp; Tandatangani</a>
+</p>
+
+<p style="color: #666; font-size: 12px">Jika tombol tidak berfungsi, salin link berikut ke browser:<br>{{ url }}</p>
+<p style="color: #666; font-size: 12px">Link ini bersifat pribadi. Jangan bagikan ke orang lain.</p>

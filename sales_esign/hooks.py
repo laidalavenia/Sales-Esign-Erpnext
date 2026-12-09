@@ -146,6 +146,17 @@ after_install = "sales_esign.install.after_install"
 # 	}
 # }
 
+doc_events = {
+	"Sales Order": {
+		"before_submit": "sales_esign.overrides.sales_order.before_submit",
+		"on_submit": "sales_esign.overrides.sales_order.on_submit",
+		"before_update_after_submit": "sales_esign.overrides.sales_order.before_update_after_submit",
+		"on_update_after_submit": "sales_esign.overrides.sales_order.on_update_after_submit",
+		"before_cancel": "sales_esign.overrides.sales_order.before_cancel",
+		"on_cancel": "sales_esign.overrides.sales_order.on_cancel",
+	},
+}
+
 # Scheduled Tasks
 # ---------------
 
